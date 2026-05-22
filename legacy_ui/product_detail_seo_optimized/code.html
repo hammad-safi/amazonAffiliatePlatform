@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .amazon-gradient {
+            background: linear-gradient(to bottom, #FBBF24, #F59E0B);
+            transition: all 0.3s ease;
+        }
+        .amazon-gradient:hover {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            transform: translateY(-1px);
+        }
+        .spec-chip {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        @keyframes image-zoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        .product-image-hover:hover img {
+            animation: image-zoom 0.5s forwards ease-out;
+        }
+        .readable-measure {
+            max-width: 65ch;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf8ff",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#bdffdb",
+                        "surface-container": "#eaedff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#007d55",
+                        "surface": "#faf8ff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed": "#2a1700",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-surface": "#283044",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#684000",
+                        "outline-variant": "#c3c6d7",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-container": "#fea619",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#006242",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#2563eb",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#131b2e",
+                        "secondary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "section-padding-mobile": "40px",
+                        "section-padding-desktop": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-inverse-surface text-inverse-on-surface font-body-md antialiased">
+<!-- TopNavBar -->
+<nav class="h-[72px] flex items-center justify-between px-gutter max-w-container-max mx-auto w-full docked full-width top-0 sticky z-50 bg-inverse-surface/80 backdrop-blur-[30px] border-b border-on-surface/5 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-bold tracking-tighter text-inverse-on-surface">Aether electronics</span>
+<div class="hidden md:flex gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#">Smartphones</a>
+<a class="font-label-caps text-label-caps text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1" href="#">Laptops</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#">Gaming</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#">Audio</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-variant/10 border-none rounded-full pl-10 pr-4 py-2 focus:ring-1 focus:ring-primary w-48 transition-all group-focus-within:w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed-dim p-2 hover:bg-surface-variant/20 rounded-full transition-all active:scale-95">dark_mode</button>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-gutter py-8">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-12 text-on-surface-variant font-label-caps text-label-caps opacity-60">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Laptops</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-inverse-on-surface">MacBook Pro</span>
+</nav>
+<!-- Product Hero Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-section-padding-desktop">
+<!-- Left: Gallery -->
+<div class="lg:col-span-7 flex flex-col md:flex-row-reverse gap-6">
+<div class="flex-1 aspect-square glass-card rounded-xl overflow-hidden product-image-hover flex items-center justify-center p-12">
+<img alt="MacBook Pro Main View" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh0FwMkc9TOwMTiAYDMtbZTlihH_k2Ckt5BEgsmy9SzU2F7jGoD8mVd4YPX-Jb0-N5lSY_8JSHb4S9Umt7lH55-pXoQWTQbv8icbSlc4jTehmTQDL4cJ7sAJJxwVGjJvVTHbn4JEyWHFxW5E5cr1PxwmvApVQSR4RsogzovejyXzqbuuSIzD8ApgKRjOfgx3AR_BjMAtFnA8bwELQkn9FIptRwBwIxtAEtp-5wA1WTN9yxc7hQuX-a0DRlAP2fqcJ5eepoSb0O1ck"/>
+</div>
+<div class="flex md:flex-col gap-4 overflow-x-auto">
+<button class="w-20 h-20 glass-card rounded-lg p-2 border-primary border-2 flex-shrink-0">
+<img alt="Thumb 1" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHdCj4GSZzDr5HnrbkVrcW7Y0i3bCeEHsKoHFl88WitcZ4NtTy42ERO3kAK-deE5lRgsdmHvm4YXwUrw_eiefI1Yi7_tDa36mwLNkVjDWFOClEMG2b8doiiXfRpN4WrF1bs01TwUZMf38Z8Vs_xDfYGEznpDAlScq0uEVXv3Rrv0_TWa_B8DV-sWYUvr7K-TOwiNHx0JmwoOSYxLtAQJPjC5Ja0vetfevHuB0hesk9_jG_cLqxcxCZmZ2A59T-x_D-aqv5a9y49M0"/>
+</button>
+<button class="w-20 h-20 glass-card rounded-lg p-2 flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity">
+<img alt="Thumb 2" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA6aalvU4GoIOLkY_mwBSVM4upiUFZ51c_UQWlGZunSqVkPYxPf6oYDcaduEwrVQIiLyfJOkeQqJXHihBjcA9vMmem7LHg-lj37IwLPHGbM04nhsi3CslbW6S0up_kwmPVhNYPjsgQV_XNbThqMuS88OBuLES7w3lh7etJlC-lYHh-fvOCB8RGPlkRv3ZAqP0TNria5h3F_IZujnm2Q6pKQiyD8x2LwQdvcRcTSQPKWGgvgn3vDCwMXXxOigMYNz_Zrssst1_zkyw"/>
+</button>
+<button class="w-20 h-20 glass-card rounded-lg p-2 flex-shrink-0 opacity-50 hover:opacity-100 transition-opacity">
+<img alt="Thumb 3" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjqvb_d3tuleXDpYKlA4V6Vzm5HLivyOT44zD-QHvE2N9nBUlNi64fBt4gelN2HSAkxFWrmippNWY4tHjfCGEopSgEc4CiLPUpEeTub6TjfQrRAyl9FhShgANjDcmva7U0cx9PibjoreEV_3blGGLMwJsG09z6JkTMp1-cFO1sxkBgOIelJ_WIskdRSN6PMiQqL_o0YdEZ6nJtugXSik9G9_EYFP1fZhfuzGtLbRWktDjn7qcrYeyLtylroyAprCjI-oVqvRJ7ty4"/>
+</button>
+</div>
+</div>
+<!-- Right: Details -->
+<div class="lg:col-span-5 flex flex-col justify-center">
+<div class="flex flex-wrap items-center gap-3 mb-4">
+<span class="spec-chip px-3 py-1 rounded-md text-label-caps font-label-caps text-primary-fixed-dim">NEW ARRIVAL</span>
+<span class="flex items-center gap-1.5 text-label-caps font-label-caps text-on-surface-variant bg-surface-variant/10 px-3 py-1 rounded-md">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                    Last updated: May 2024
+                </span>
+</div>
+<h1 class="font-display-lg text-display-lg mb-4">MacBook Pro 14"</h1>
+<p class="font-headline-md text-headline-md text-primary-fixed-dim mb-8">M3 Max Chip, 36GB RAM, 1TB SSD</p>
+<div class="flex items-center gap-4 mb-8">
+<span class="text-[32px] font-bold">$3,199.00</span>
+<span class="text-on-surface-variant line-through">$3,499.00</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim">check_circle</span>
+<span class="text-on-surface-variant">Apple M3 Max chip with 14-core CPU and 30-core GPU</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim">check_circle</span>
+<span class="text-on-surface-variant">Stunning 14-inch Liquid Retina XDR display</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim">check_circle</span>
+<span class="text-on-surface-variant">Up to 22 hours of battery life for all-day performance</span>
+</li>
+</ul>
+<div class="flex flex-col gap-4">
+<button class="amazon-gradient text-on-secondary-fixed py-4 rounded-xl font-bold text-body-lg flex items-center justify-center gap-2">
+                    View on Amazon
+                    <span class="material-symbols-outlined">open_in_new</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-label-caps font-label-caps text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                    In Stock &amp; Ready to Ship
+                </div>
+</div>
+</div>
+</div>
+<!-- Product Overview Section -->
+<section class="mb-section-padding-desktop border-t border-white/5 pt-16">
+<div class="grid lg:grid-cols-12 gap-12">
+<div class="lg:col-span-8">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8">Product Overview</h2>
+<div class="readable-measure text-body-lg text-on-surface-variant space-y-6">
+<p>The MacBook Pro 14" with the M3 Max chip is a technological marvel designed for professionals who demand uncompromising power. Whether you're rendering complex 3D scenes, compiling massive codebases, or editing high-resolution 8K video, this machine handles it with unprecedented fluidity. The hardware and software integration ensures that every watt of power is used efficiently, providing a seamless creative experience.</p>
+<p>Beyond raw performance, this iteration of the MacBook Pro focuses on the holistic user experience. From the industry-leading Liquid Retina XDR display that brings your visuals to life with stunning accuracy, to the studio-quality microphone array and six-speaker sound system, every component is engineered to provide the best possible workspace for visionaries and creators worldwide.</p>
+</div>
+</div>
+<div class="lg:col-span-4 flex items-center justify-center">
+<div class="glass-card p-8 rounded-2xl w-full">
+<h3 class="font-headline-md mb-4 text-primary-fixed-dim">Quick Highlights</h3>
+<ul class="space-y-3 text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Space Black Finish</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1600 nits Peak Brightness</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Advanced Thermal System</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> macOS Sonoma Optimized</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Choose This Product Section -->
+<section class="mb-section-padding-desktop py-16 bg-surface-container-lowest/5 rounded-[40px] px-8 border border-white/5">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-4">Why Choose This Product?</h2>
+<p class="text-on-surface-variant readable-measure mx-auto">Investment in professional tools is an investment in your career. Here is why the MacBook Pro stands alone.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="glass-card p-10 rounded-2xl flex flex-col gap-4">
+<div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[32px]">workspace_premium</span>
+</div>
+<h3 class="font-headline-md">Professional Longevity</h3>
+<p class="text-on-surface-variant">Built with a rigid aluminum unibody and supported by years of software updates, this is a tool that will remain relevant and powerful for the long haul.</p>
+</div>
+<div class="glass-card p-10 rounded-2xl flex flex-col gap-4">
+<div class="w-12 h-12 bg-tertiary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[32px]">eco</span>
+</div>
+<h3 class="font-headline-md">Sustainable Design</h3>
+<p class="text-on-surface-variant">Apple's commitment to the environment means using 100% recycled aluminum in the enclosure and minimizing the carbon footprint throughout the lifecycle.</p>
+</div>
+<div class="glass-card p-10 rounded-2xl flex flex-col gap-4">
+<div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-[32px]">hub</span>
+</div>
+<h3 class="font-headline-md">Ecosystem Synergy</h3>
+<p class="text-on-surface-variant">Seamlessly transition between your iPhone, iPad, and Mac. Features like Universal Control and Handoff redefine what a productive workflow looks like.</p>
+</div>
+</div>
+</section>
+<!-- Detailed SEO Content Blocks -->
+<section class="mb-section-padding-desktop">
+<div class="space-y-20">
+<!-- Performance -->
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md lg:text-display-lg mb-6">Unrivaled Performance with M3 Max</h2>
+<div class="readable-measure text-on-surface-variant space-y-4">
+<p>The M3 Max chip brings a massive leap in performance. With a 14-core CPU and a staggering 30-core GPU, this processor is designed to tear through heavy-duty tasks. For developers, this means faster compile times; for data scientists, it means quicker model processing; and for artists, it means real-time previews of complex textures and lighting.</p>
+<h3 class="font-headline-md text-inverse-on-surface pt-2">Next-Generation GPU Architecture</h3>
+<p>Featuring Dynamic Caching, the GPU optimizes on-chip memory to significantly increase average GPU utilization, resulting in a huge performance boost for the most demanding pro apps and games.</p>
+</div>
+</div>
+<div class="glass-card aspect-video rounded-3xl overflow-hidden flex items-center justify-center bg-primary/10">
+<span class="material-symbols-outlined text-[120px] text-primary/30">memory</span>
+</div>
+</div>
+<!-- Display Quality -->
+<div class="grid lg:grid-cols-2 gap-12 items-center lg:flex-row-reverse">
+<div class="lg:order-2">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md lg:text-display-lg mb-6">Liquid Retina XDR: Display Excellence</h2>
+<div class="readable-measure text-on-surface-variant space-y-4">
+<p>Experience the best display ever in a laptop. The Liquid Retina XDR features Extreme Dynamic Range, providing refined specular highlights, incredible detail in shadows, and vibrant, true-to-life colors. Each display is factory-calibrated and features pro reference modes for HDR color grading, photography, and design.</p>
+<h3 class="font-headline-md text-inverse-on-surface pt-2">ProMotion and Color Accuracy</h3>
+<p>With refresh rates up to 120Hz, everything from scrolling to gaming is super fluid. The P3 wide color gamut and 1 billion colors ensure that what you see on screen matches your creative vision perfectly.</p>
+</div>
+</div>
+<div class="lg:order-1 glass-card aspect-video rounded-3xl overflow-hidden flex items-center justify-center bg-tertiary/10">
+<span class="material-symbols-outlined text-[120px] text-tertiary-fixed-dim/30">palette</span>
+</div>
+</div>
+<!-- Battery Life -->
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md lg:text-display-lg mb-6">Efficiency for the Longest Battery Life</h2>
+<div class="readable-measure text-on-surface-variant space-y-4">
+<p>MacBook Pro has the longest battery life ever in a Mac—up to 22 hours. That efficiency is the magic of Apple silicon. And all models remain just as fast whether plugged in or not. So no matter where inspiration strikes or when duty calls, you’re ready to go.</p>
+<h3 class="font-headline-md text-inverse-on-surface pt-2">Work Untethered</h3>
+<p>Imagine a full day of video editing or heavy software development without needing to reach for a charger. The thermal efficiency ensures that the fans rarely turn on, even during intense workloads, keeping your environment quiet and focused.</p>
+</div>
+</div>
+<div class="glass-card aspect-video rounded-3xl overflow-hidden flex items-center justify-center bg-secondary/10">
+<span class="material-symbols-outlined text-[120px] text-secondary-fixed-dim/30">battery_charging_full</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs & Pros/Cons -->
+<section class="mb-section-padding-desktop">
+<div class="grid lg:grid-cols-2 gap-12 items-start">
+<!-- Specs Table -->
+<div class="glass-card rounded-2xl overflow-hidden">
+<div class="px-8 py-6 border-b border-white/5 bg-white/5">
+<h3 class="font-headline-md text-headline-md">Technical Specifications</h3>
+</div>
+<table class="w-full text-left">
+<tbody><tr class="border-b border-white/5">
+<td class="px-8 py-4 font-bold text-on-surface-variant">Display</td>
+<td class="px-8 py-4">14.2" Liquid Retina XDR (3024 x 1964)</td>
+</tr>
+<tr class="border-b border-white/5">
+<td class="px-8 py-4 font-bold text-on-surface-variant">Processor</td>
+<td class="px-8 py-4">Apple M3 Max (14-core)</td>
+</tr>
+<tr class="border-b border-white/5">
+<td class="px-8 py-4 font-bold text-on-surface-variant">Memory</td>
+<td class="px-8 py-4">36GB Unified Memory</td>
+</tr>
+<tr class="border-b border-white/5">
+<td class="px-8 py-4 font-bold text-on-surface-variant">Storage</td>
+<td class="px-8 py-4">1TB SSD Storage</td>
+</tr>
+<tr class="border-b border-white/5">
+<td class="px-8 py-4 font-bold text-on-surface-variant">Connectivity</td>
+<td class="px-8 py-4">Wi-Fi 6E, BT 5.3, MagSafe 3</td>
+</tr>
+<tr>
+<td class="px-8 py-4 font-bold text-on-surface-variant">Ports</td>
+<td class="px-8 py-4">3x Thunderbolt 4, HDMI, SDXC</td>
+</tr>
+</tbody></table>
+</div>
+<!-- Pros & Cons -->
+<div class="space-y-6">
+<div class="bg-tertiary-container/10 border border-tertiary-container/30 rounded-2xl p-8">
+<h3 class="font-headline-md text-tertiary-fixed-dim flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined">thumb_up</span>
+                        Advantages
+                    </h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                            Industry-leading power efficiency
+                        </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                            Best-in-class display quality
+                        </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+                            Robust port selection for pros
+                        </li>
+</ul>
+</div>
+<div class="bg-error-container/5 border border-error-container/20 rounded-2xl p-8">
+<h3 class="font-headline-md text-error flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined">thumb_down</span>
+                        Considerations
+                    </h3>
+<ul class="space-y-3">
+<li class="flex items-center gap-2 opacity-80">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                            High initial price point
+                        </li>
+<li class="flex items-center gap-2 opacity-80">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                            Non-upgradeable hardware components
+                        </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Redesigned Similar Products Section -->
+<section class="mb-section-padding-desktop border-t border-white/5 pt-16">
+<div class="flex items-center justify-between mb-10">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-md">Similar Products You Might Like</h2>
+<a class="text-primary hover:underline font-label-caps text-label-caps" href="#">View All Laptops</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Product Card 1 -->
+<div class="glass-card rounded-2xl p-4 group hover:ring-2 hover:ring-primary/50 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/3] mb-6 overflow-hidden rounded-xl bg-white/5 relative">
+<img alt="Audio Gear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwSb-EHxZ9xgspQJcSOM_OKU2gtW9WxxK7LNpowqySlhpBLdkAkjCAI3daIOWpLTGFPA8CGu6w-9aXCW6TWJFHfBVO-oRfcRuDJx9XYp3VqJa0mzgImQfIsHhWo1mYUkn7Fw1CuoX-z1FdMF0RXZFSu1FOKwWZIA5usRzPG9FSrn0E7jTtGMnb7uSbeA1lmCDjEH7lSEr-syomdVn7PZIUt9tkGoYcZ1NLBzhJSYvqQnjRak5R2wvOaS4ZHTh7Yg36roK038WmIxY"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-black/60 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">AUDIO</span>
+<span class="bg-primary/80 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">PREMIUM</span>
+</div>
+</div>
+<div class="px-2">
+<h4 class="font-headline-md text-[18px] mb-1 group-hover:text-primary transition-colors">Aether Studio Pods</h4>
+<p class="text-on-surface-variant text-label-caps mb-4 opacity-70">Precision High-Fidelity Audio</p>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-xl font-bold">$549.00</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="glass-card rounded-2xl p-4 group hover:ring-2 hover:ring-primary/50 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/3] mb-6 overflow-hidden rounded-xl bg-white/5 relative">
+<img alt="Gaming Gear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBf2NKn33iLW-l4axGlWO0KaPWoNJAalDtonxS_I8iClclVyO_eTrdIvgYJk4BgBYv3rLNROohDgoFtACqj6u1xQpubgOGJQLeEpLMiDEnCG0PxxHfT61UUtxTQbViME0h6En1htJCSZHGJQaG9yWwYimXZ7SPN55-c52PhTveE5p_5Yb8elqROKkX3gxSJ2plOUSU2BNdoasdHBnhJxaCpUydqW6D8HKwjqO_bUG1xxxy6-XD0C6OBtS8szlfcDLMhmV8Zlk7XRg"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-black/60 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">GAMING</span>
+<span class="bg-secondary/80 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">MECHANICAL</span>
+</div>
+</div>
+<div class="px-2">
+<h4 class="font-headline-md text-[18px] mb-1 group-hover:text-primary transition-colors">Nexus Mechanical</h4>
+<p class="text-on-surface-variant text-label-caps mb-4 opacity-70">Precision Input Technology</p>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-xl font-bold">$229.00</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="glass-card rounded-2xl p-4 group hover:ring-2 hover:ring-primary/50 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/3] mb-6 overflow-hidden rounded-xl bg-white/5 relative">
+<img alt="Display Gear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1MQg4lSnh_-NEyAhQH-aEtH9E6-scJSWYpjYlIVNT7w7lOkWJUqUxy55FN2xgj5NBUG4zFnzarxVWdh32210T5FB6-dcKbkBtR-xoSh5cxkK44qquvEAwZp1eXAIOkD1vLcYSk6PG6vKodu1QC8N3IlCXjNlzkdtEedw3zj6VrfQyCE29hxeQab09X48FlSMQ0ChB1WxAiagpRs__peTrHbwVrbvquwjXwIoJUsxBCklvt60x2kC-RJQ7RjVIX4SBwURHCE4pooI"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-black/60 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">DISPLAY</span>
+<span class="bg-tertiary/80 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">5K RETINA</span>
+</div>
+</div>
+<div class="px-2">
+<h4 class="font-headline-md text-[18px] mb-1 group-hover:text-primary transition-colors">Aether Vision 32"</h4>
+<p class="text-on-surface-variant text-label-caps mb-4 opacity-70">Ultimate Visual Workspace</p>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-xl font-bold">$1,599.00</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="glass-card rounded-2xl p-4 group hover:ring-2 hover:ring-primary/50 transition-all duration-500 hover:-translate-y-2">
+<div class="aspect-[4/3] mb-6 overflow-hidden rounded-xl bg-white/5 relative">
+<img alt="Mobile Gear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGcs872KbyTQFEdu1c1zXR-uPUJIYH2HaUogODo2fim8N0-oq4OUwkNpsVocGjX1HbOoAWOvjBhkY-zT-ZTtDvjdU-qrm3am8LryMoz-5akuLDHt7QhVB8BdP2X4Vtg973bPmCfWIwYDrOIr_dFSPyGPl7m3QvqoXt2uVWMXDpkUclNwLfOs9mHsS2mjnuZVEg-hiMk6MUadxQNpt3O2vZI1VmsZO62rOF_eVG16Kmo3CQgb-LPG0ZGNEBEZA0OVYtyQdN6nXGUAc"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-black/60 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">MOBILE</span>
+<span class="bg-primary/80 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-md text-white">ULTRA</span>
+</div>
+</div>
+<div class="px-2">
+<h4 class="font-headline-md text-[18px] mb-1 group-hover:text-primary transition-colors">Aether Phone Ultra</h4>
+<p class="text-on-surface-variant text-label-caps mb-4 opacity-70">Next-Gen Mobile Excellence</p>
+<div class="flex justify-between items-center pt-2 border-t border-white/5">
+<span class="text-xl font-bold">$1,099.00</span>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary/10 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant/10">
+<div class="py-section-padding-desktop px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between gap-8">
+<div class="max-w-sm">
+<span class="font-headline-md text-on-surface mb-4 block">Aether electronics</span>
+<p class="text-on-surface-variant mb-6">© 2024 Aether Electronics. Precision in performance.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</a>
+<a class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-on-surface mb-2">Legal</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Affiliate Disclosure</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-on-surface mb-2">Company</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Simple micro-interaction for thumbnail switching
+    const thumbs = document.querySelectorAll('button[class*="w-20 h-20"]');
+    thumbs.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+            thumbs.forEach(t => {
+                t.classList.add('opacity-50');
+                t.classList.remove('border-primary', 'border-2');
+            });
+            this.classList.remove('opacity-50');
+            this.classList.add('border-primary', 'border-2');
+        });
+    });
+
+    // Amazon button hover glow effect
+    const amazonBtn = document.querySelector('.amazon-gradient');
+    if(amazonBtn) {
+        amazonBtn.addEventListener('mouseenter', () => {
+            amazonBtn.style.boxShadow = '0 0 30px rgba(245, 158, 11, 0.6)';
+        });
+        amazonBtn.addEventListener('mouseleave', () => {
+            amazonBtn.style.boxShadow = '';
+        });
+    }
+</script>
+</body></html>

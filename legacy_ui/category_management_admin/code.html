@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Category Management | Aether Electronics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px -5px rgba(0, 74, 198, 0.08);
+            border-color: rgba(0, 74, 198, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "on-surface-variant": "#434655",
+                        "surface-bright": "#faf8ff",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#2a1700",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-low": "#f2f3ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "background": "#faf8ff",
+                        "secondary": "#855300",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0053db",
+                        "surface": "#faf8ff",
+                        "on-surface": "#131b2e",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#eaedff",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#2563eb",
+                        "secondary-container": "#fea619",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#283044",
+                        "surface-dim": "#d2d9f4",
+                        "tertiary": "#006242",
+                        "surface-container-highest": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-container": "#bdffdb",
+                        "tertiary-container": "#007d55",
+                        "surface-variant": "#dae2fd",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-on-surface": "#eef0ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-primary-container": "#eeefff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#684000",
+                        "on-tertiary-fixed": "#002113",
+                        "on-background": "#131b2e",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-padding-mobile": "40px",
+                        "section-padding-desktop": "80px",
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary/10">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant/20 flex flex-col p-4 gap-4 z-50">
+<div class="px-2 py-4">
+<h1 class="text-headline-md font-bold text-on-surface">Admin Console</h1>
+<p class="text-label-caps text-on-surface-variant mt-1">System Overview</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-caps text-label-caps">Products</span>
+</a>
+<!-- Active State: Categories -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-caps text-label-caps">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-variant/50 rounded-lg hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-error/5 hover:text-error rounded-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="h-16 flex items-center justify-between px-6 w-[calc(100%-16rem)] fixed top-0 right-0 z-40 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/10">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative max-w-md w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-outline/60" placeholder="Global system search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center border border-outline-variant/20">
+<img alt="Administrator" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged male administrator with a confident smile, wearing a modern charcoal suit. The portrait is set against a clean, softly blurred office environment with cool blue and white ambient lighting, reflecting a high-end corporate tech aesthetic. The overall mood is authoritative yet approachable." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMchpuDYw0XFGj5wFusLSy3uPLpIRQ-nmTLO2eSI_zk6uiQ1wYKTZDFaYtpCAbr67_LJ7tAJGDvn-aB6vJP6aq4F64eNhcNRYTX6bD8tAeRVQ8o6vylE5kB-fZFe0JMpdMFr-v3QEkBKbqr-rhYRLCWI3k_EDscAo1hEPrXBl03Cd6P0ZwfmMXkiozm8fcXmE-LAZNnjwiFBdZYJk-0ummlHZ34KEceoogNs_bN3x2KBe92V_bdgh5o2QVkBIFvx4jUbPkzDAnnXA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen">
+<div class="max-w-container-max mx-auto px-gutter py-12">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface font-extrabold tracking-tight">Category Management</h2>
+<p class="text-body-md text-on-surface-variant mt-2">Organize and manage your product ecosystem architecture.</p>
+</div>
+<button class="group flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-xl font-bold transition-all hover:shadow-[0_0_20px_rgba(0,74,198,0.3)] active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+<span>Add New Category</span>
+</button>
+</div>
+<!-- Filters & Search Bar -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl mb-8 flex flex-wrap items-center gap-4 border border-outline-variant/10 shadow-sm">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="filter_list">filter_list</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl pl-12 pr-4 py-3 text-body-md focus:ring-1 focus:ring-primary/20" placeholder="Filter categories by name or ID..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<select class="bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md text-on-surface-variant focus:ring-1 focus:ring-primary/20 cursor-pointer">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Archived</option>
+</select>
+<select class="bg-surface-container-low border-none rounded-xl px-4 py-3 text-body-md text-on-surface-variant focus:ring-1 focus:ring-primary/20 cursor-pointer">
+<option>Sort by: Newest</option>
+<option>Sort by: Product Count</option>
+<option>Sort by: Alphabetical</option>
+</select>
+</div>
+</div>
+<!-- Bento Grid of Categories -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Category Card: Smartphones -->
+<div class="glass-card rounded-[2rem] p-8 flex flex-col group">
+<div class="h-48 rounded-2xl overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A high-end, sleek smartphone featuring a vibrant OLED screen and a titanium frame, resting on a minimalist glass surface. The lighting is cold and atmospheric with blue neon accents, emphasizing the precision engineering and futuristic design. The composition is clean with ample negative space, reflecting a premium electronics brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChawoPNYoeOA1Ivq-dgqMCBECOXBvx-SkPFhybLRPe8rnoPUqdarRU7JwPrrHE2k9KRLBBgMCERxiGvRWXJcFoD3ll7V4VYF_EgZH90Lwz58pV1I_O2u07kJ4uxBS5hBA7mr7U4P26qBbEzzIVPrfbNIGH9iBcAPNUxd2C2ueYP6WyK_eukpYlIgWuWpGs1NaDIf2XiiTHhYLZZFS11CQTQHAxJdT7EIRyCbah6xbW5LLC0upVh1qCTbEF_XQOVBC3hvp8J9AgNSg"/>
+</div>
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary uppercase">Mobile Devices</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold">Smartphones</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="text-primary font-bold text-sm">124 Items</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-8">Flagship models, foldable technology, and entry-level communication devices.</p>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 bg-surface-container-high text-on-surface py-3 rounded-xl font-semibold hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                            Edit
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant hover:text-error hover:border-error/30 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Card: Laptops -->
+<div class="glass-card rounded-[2rem] p-8 flex flex-col group">
+<div class="h-48 rounded-2xl overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional ultra-slim silver laptop open on a white marble desk, displaying a complex code editor with syntax highlighting. The setting is a brightly lit, modern home office with soft daylight and minimal decor. The aesthetic is clean, high-performance, and sophisticated, using a palette of whites, grays, and soft metallic tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv1PD1DjDBfQTP--dJ94FYZ9HVmh4fdET_gjIwMQTUA7Oj2NBTX7jV1yGoFqQ1TS6RLkCPlzpaBJ4Z9KmYqXOEfPX96jOZL4wczQGEZWzxVoAybXDfj-QOOR0ghV8zZHwUQevbxFWgz64jPLV0JFEKV4hNTk8p3d8-GrC_6teCzOZwVrXBhcgZdcb9lr9JpD683ob9L1VkUlMoUADe81sICp55javQKSYh6DHLjCQ1GEYZF9kWhnHd5-ULAtdZzou6K7b5pB9FcYw"/>
+</div>
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" data-icon="laptop">laptop</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary uppercase">Computing</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold">Laptops</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="text-primary font-bold text-sm">82 Items</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-8">High-performance workstations, ultrabooks, and professional creative tools.</p>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 bg-surface-container-high text-on-surface py-3 rounded-xl font-semibold hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                            Edit
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant hover:text-error hover:border-error/30 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Card: Gaming -->
+<div class="glass-card rounded-[2rem] p-8 flex flex-col group">
+<div class="h-48 rounded-2xl overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A cinematic close-up of a high-end gaming console with glowing RGB light strips in electric blue and deep purple. The device is set against a dark, textured background that suggests power and high-speed performance. The lighting creates dramatic shadows and highlights on the sleek matte finish of the hardware, evoking a passionate and futuristic gaming atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfCKREw1BPl8galpT76FDL4pYBtNCT0_XPVmpK2WwKJWsxUUwRZCvY23SIAN6-CEXq6xmLqzQCS-xvDC9AVteBMhuYpQY5niUgvjmL4j6vWHG2P_bR5lw4WKJ9iw2HfaOk48Qu9Zlz-zUPLXiLCBnaG88Bsvy_nlnLM1IC9Ug1PrwOfP4K4migpmIwdtSV9B3BbBGmcgfZF24XOyx8B-Hh4piZI-Eznwu71MO6som2f1CNcz14T8ExbcEuBOEEIx0YRx1W_ZlFhLE"/>
+</div>
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" data-icon="sports_esports">sports_esports</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary uppercase">Entertainment</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold">Gaming</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="text-primary font-bold text-sm">215 Items</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-8">Consoles, VR headsets, mechanical peripherals, and performance components.</p>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 bg-surface-container-high text-on-surface py-3 rounded-xl font-semibold hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                            Edit
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant hover:text-error hover:border-error/30 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Card: Audio -->
+<div class="glass-card rounded-[2rem] p-8 flex flex-col group">
+<div class="h-48 rounded-2xl overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Premium noise-canceling over-ear headphones made of brushed aluminum and soft black leather, floating in a void with subtle dust particles illuminated by a single spotlight. The image focuses on the intricate texture of the materials and the elegant curves. The mood is silent, high-fidelity, and luxurious, emphasizing pure acoustic excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2qp1hj3nnS_N-k1qqmNf8Zi0Cb7AhbBOZm2-gQtd4lMlrJH72-IC0V1ledANAhVmziCOAYs8kDONWdDwhZmCsZqFaijWkc_ziMczSI3y_6XoD5TNvty794kKmAx7rVgDF12ocY0UHs6ZPemkkn_q5EVtOx1_6mJezo1oFXEbQ29PchrTxTb8VCHj-3cZ2OfxYssh4RrbfmGc6vHAZ7SKdMLy4tfk6dKriYSRdJL9spQ3YFWBNnx-o-cBvCULgynFU77YvzBK9mgA"/>
+</div>
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" data-icon="headphones">headphones</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary uppercase">Hi-Fi Audio</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold">Audio</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="text-primary font-bold text-sm">67 Items</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-8">Studio headphones, smart speakers, and high-fidelity home theater systems.</p>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 bg-surface-container-high text-on-surface py-3 rounded-xl font-semibold hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                            Edit
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant hover:text-error hover:border-error/30 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Category Card: Wearables -->
+<div class="glass-card rounded-[2rem] p-8 flex flex-col group">
+<div class="h-48 rounded-2xl overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A modern smartwatch with a sleek circular face and a magnetic link band, showing a minimalist heart-rate monitoring interface. The lighting is bright and clean, with a focus on fitness and lifestyle integration. Soft pastel background tones create a healthy, energetic feel that aligns with high-end wellness technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTBGszOgP89BycZwf2Sab1CGRqQP9eQDVBFvsk_53hyw00VWtaX7mnUmF6UuCufat8pzt2uRhF7Thn0QIfkI8e3lTJuwqb1YJB1S5EqP-7FHI2OQQzmNTsQ-4DmoKkEIkw9lqQ0oBjrVoIuPECtdpo8YcznCr3ClzqAj7HV_-V619FtQLIvBujpFJtWpdze2sSgtWEjwczqbQHleWztmRWGXO1JRheCdNhmzhcrUbRdC_es_f6YM2QtJe-xpawZPktjndJv6WCz5c"/>
+</div>
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary" data-icon="watch">watch</span>
+<span class="font-label-caps text-[10px] tracking-widest text-primary uppercase">Lifestyle</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold">Wearables</h3>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full">
+<span class="text-primary font-bold text-sm">43 Items</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-8">Smartwatches, fitness trackers, and augmented reality glasses.</p>
+<div class="mt-auto flex items-center gap-3">
+<button class="flex-1 bg-surface-container-high text-on-surface py-3 rounded-xl font-semibold hover:bg-surface-variant transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+                            Edit
+                        </button>
+<button class="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 text-on-surface-variant hover:text-error hover:border-error/30 transition-all">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<!-- Add New Empty State Card -->
+<div class="border-2 border-dashed border-outline-variant/30 rounded-[2rem] p-8 flex flex-col items-center justify-center group hover:border-primary/50 transition-all cursor-pointer bg-surface/30">
+<div class="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="add_circle">add_circle</span>
+</div>
+<h3 class="font-headline-md text-xl font-bold text-on-surface">Create Category</h3>
+<p class="text-body-md text-on-surface-variant text-center mt-2 px-4">Define a new product segment for the Aether catalog.</p>
+</div>
+</div>
+<!-- Footer Section -->
+<footer class="mt-20 py-8 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex flex-col items-center md:items-start">
+<span class="text-headline-md font-bold text-on-surface">Aether</span>
+<p class="text-label-caps text-[10px] text-on-surface-variant">© 2024 Aether Electronics. Precision in performance.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-label-caps hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-caps hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-caps hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+</main>
+<script>
+        // Micro-interaction for page loading
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-card, .border-dashed');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+
+        // Search bar focus effect
+        const searchInputs = document.querySelectorAll('input[type="text"]');
+        searchInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('ring-1', 'ring-primary/20');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('ring-1', 'ring-primary/20');
+            });
+        });
+    </script>
+</body></html>

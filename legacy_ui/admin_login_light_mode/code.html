@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Login | Aether Electronics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#737686",
+                      "on-surface-variant": "#434655",
+                      "surface-bright": "#faf8ff",
+                      "primary": "#004ac6",
+                      "secondary-fixed": "#ffddb8",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#2a1700",
+                      "secondary-fixed-dim": "#ffb95f",
+                      "inverse-primary": "#b4c5ff",
+                      "surface-container-low": "#f2f3ff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "tertiary-fixed": "#6ffbbe",
+                      "background": "#faf8ff",
+                      "secondary": "#855300",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "error": "#ba1a1a",
+                      "surface-tint": "#0053db",
+                      "surface": "#faf8ff",
+                      "on-surface": "#131b2e",
+                      "error-container": "#ffdad6",
+                      "surface-container": "#eaedff",
+                      "on-secondary-fixed-variant": "#653e00",
+                      "primary-container": "#2563eb",
+                      "secondary-container": "#fea619",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#283044",
+                      "surface-dim": "#d2d9f4",
+                      "tertiary": "#006242",
+                      "surface-container-highest": "#dae2fd",
+                      "surface-container-high": "#e2e7ff",
+                      "outline-variant": "#c3c6d7",
+                      "on-tertiary-container": "#bdffdb",
+                      "tertiary-container": "#007d55",
+                      "surface-variant": "#dae2fd",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-on-surface": "#eef0ff",
+                      "primary-fixed": "#dbe1ff",
+                      "on-primary-container": "#eeefff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#684000",
+                      "on-tertiary-fixed": "#002113",
+                      "on-background": "#131b2e",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-padding-mobile": "40px",
+                      "section-padding-desktop": "80px",
+                      "container-max": "1280px",
+                      "unit": "8px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f2f3ff; /* surface-container-low */
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 74, 198, 0.04);
+        }
+        .input-focus-effect:focus-within {
+            box-shadow: 0 0 0 2px rgba(0, 74, 198, 0.1);
+            border-color: #004ac6;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-gutter overflow-hidden relative">
+<!-- Background Atmospheric Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-secondary-container/10 blur-[100px]"></div>
+<!-- Login Container -->
+<main class="w-full max-w-[440px] z-10">
+<div class="glass-card rounded-xl p-10 flex flex-col gap-8 transition-all duration-500 ease-out transform scale-100 hover:scale-[1.005]">
+<!-- Brand & Header -->
+<div class="flex flex-col items-center text-center gap-3">
+<div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center mb-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">
+                        offline_bolt
+                    </span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tighter font-extrabold">
+                    Aether electronics
+                </h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">
+                    Admin Console
+                </p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-6" id="login-form" onsubmit="return false;">
+<!-- Email Field -->
+<div class="flex flex-col gap-2 group">
+<label class="font-label-caps text-label-caps text-on-surface-variant ml-1" for="email">
+                        Corporate Email
+                    </label>
+<div class="relative flex items-center input-focus-effect border border-outline-variant/30 rounded-lg bg-surface-container-lowest/50 transition-all duration-200">
+<span class="material-symbols-outlined absolute left-4 text-outline">mail</span>
+<input class="w-full bg-transparent border-none py-4 pl-12 pr-4 text-on-surface font-body-md focus:ring-0 placeholder:text-outline/50" id="email" name="email" placeholder="name@aether.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-2 group">
+<div class="flex justify-between items-center ml-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant" for="password">
+                            Security Key
+                        </label>
+<a class="font-label-caps text-label-caps text-primary hover:text-on-primary-fixed-variant transition-colors" href="#">
+                            Forgot Password?
+                        </a>
+</div>
+<div class="relative flex items-center input-focus-effect border border-outline-variant/30 rounded-lg bg-surface-container-lowest/50 transition-all duration-200">
+<span class="material-symbols-outlined absolute left-4 text-outline">lock</span>
+<input class="w-full bg-transparent border-none py-4 pl-12 pr-12 text-on-surface font-body-md focus:ring-0 placeholder:text-outline/50" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute right-4 text-outline hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="pass-toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center gap-3 ml-1">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20" id="remember" type="checkbox"/>
+<label class="font-body-md text-[14px] text-on-surface-variant cursor-pointer select-none" for="remember">
+                        Keep me signed in for 30 days
+                    </label>
+</div>
+<!-- Sign In Button -->
+<button class="mt-2 w-full bg-primary text-on-primary font-label-caps text-label-caps py-5 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/25 hover:bg-primary-container hover:translate-y-[-2px] active:scale-[0.98] transition-all duration-300 group" id="submit-btn" type="submit">
+                    SIGN INTO CONSOLE
+                    <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Footer Message -->
+<div class="pt-4 border-t border-outline-variant/10 text-center">
+<p class="font-body-md text-[13px] text-on-surface-variant/70 leading-relaxed">
+                    © 2024 Aether Electronics. Precision in performance. <br/>
+                    Authorized personnel only. Access is monitored.
+                </p>
+</div>
+</div>
+<!-- Secondary Links -->
+<div class="flex justify-center gap-8 mt-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">help</span> Support
+            </a>
+<a class="font-label-caps text-label-caps text-on-surface-variant/50 hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[14px]">security</span> Privacy
+            </a>
+</div>
+</main>
+<script>
+        function togglePassword() {
+            const passInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('pass-toggle-icon');
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                toggleIcon.innerText = 'visibility_off';
+            } else {
+                passInput.type = 'password';
+                toggleIcon.innerText = 'visibility';
+            }
+        }
+
+        // Add a micro-interaction to the submit button
+        const form = document.getElementById('login-form');
+        const btn = document.getElementById('submit-btn');
+
+        form.addEventListener('submit', () => {
+            btn.innerHTML = `<span class="material-symbols-outlined animate-spin">progress_activity</span> AUTHENTICATING...`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            // Artificial delay for feedback
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined">check_circle</span> SUCCESS`;
+                btn.classList.replace('bg-primary', 'bg-tertiary-container');
+                btn.classList.replace('text-on-primary', 'text-on-tertiary-container');
+                
+                // Optional: redirect logic would go here
+            }, 1500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,37 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Category {
+  id       String    @id
+  name     String
+  products Product[]
+}
+
+model Product {
+  id               String   @id
+  title            String
+  price            Float
+  originalPrice    Float?
+  category         String
+  categoryRelation Category @relation(fields: [category], references: [id], onDelete: Cascade)
+  shortDescription String
+  seoDescription   String
+  tags             String[]
+  advantages       String[]
+  considerations   String[]
+  specifications   Json
+  amazonLink       String
+  images           String[]
+  featuredImageAlt String?
+  inStock          Boolean  @default(true)
+  rating           Float    @default(4.8)
+  reviewsCount     Int      @default(1)
+  createdAt        DateTime @default(now())
+}

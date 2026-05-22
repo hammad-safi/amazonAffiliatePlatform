@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether Electronics | Admin Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+        }
+        .sparkline-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s ease-in-out forwards;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#faf8ff",
+                        "surface-tint": "#0053db",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#bdffdb",
+                        "surface-container": "#eaedff",
+                        "surface-variant": "#dae2fd",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-bright": "#faf8ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "tertiary-container": "#007d55",
+                        "surface": "#faf8ff",
+                        "secondary-fixed-dim": "#ffb95f",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed": "#2a1700",
+                        "inverse-primary": "#b4c5ff",
+                        "secondary-fixed": "#ffddb8",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "outline": "#737686",
+                        "inverse-on-surface": "#eef0ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "inverse-surface": "#283044",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-secondary-container": "#684000",
+                        "outline-variant": "#c3c6d7",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-container": "#fea619",
+                        "primary": "#004ac6",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#434655",
+                        "tertiary": "#006242",
+                        "on-secondary-fixed-variant": "#653e00",
+                        "primary-container": "#2563eb",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#131b2e",
+                        "secondary": "#855300"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "section-padding-mobile": "40px",
+                        "section-padding-desktop": "80px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-outline-variant/20 flex flex-col p-4 gap-4 z-50">
+<div class="mb-8 px-2">
+<h1 class="text-headline-md font-bold text-on-surface tracking-tighter">Admin Console</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-60">System Overview</p>
+</div>
+<nav class="flex flex-col gap-2 flex-grow">
+<!-- Dashboard Active -->
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-3 p-3 transition-all scale-95" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<!-- Products -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 p-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-label-caps">Products</span>
+</a>
+<!-- Categories -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 p-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-caps text-label-caps">Categories</span>
+</a>
+<!-- Settings -->
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 p-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant/20 pt-4">
+<a class="text-on-surface-variant hover:bg-surface-variant/50 rounded-lg flex items-center gap-3 p-3 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="h-16 flex items-center justify-between px-6 w-full sticky top-0 bg-surface/50 backdrop-blur-xl border-b border-outline-variant/10 z-40">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search data points..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-caps text-label-caps text-on-surface leading-none">Admin User</p>
+<p class="text-[10px] text-on-surface-variant">Super Administrator</p>
+</div>
+<img alt="Administrator Profile" class="w-10 h-10 rounded-full border border-outline-variant/50 object-cover" data-alt="A professional headshot of a modern software administrator in a brightly lit, high-end office environment. The person wears smart casual attire and has a confident, approachable expression. The lighting is soft and architectural, with subtle glass reflections in the background, matching a premium SaaS brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5dOEIbLI5ufLsmsAP9cmvQ8eoCTFEveeiZB4iwKGszJFTz2vOWgWu0TVVgfxUWMy56kWHW76YNAIYadf-VlNJKkR8ziGpBETKByIPSNudhg-ttmCFHHWJOlkTRNBM_kmcYRKHYZArnTI53n4OonyZ1X5kwTeDbrjQR9wsGOkwnWtGbG3sztfEz2ZdyTttR4zYUzhw9AMvWRk55-_rrde60zlqBDoA3P8mt9EXP1tYowwQcE70ANfGmi2mMUJW7PzAsmmw75IrfE4"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-8 max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface">Dashboard Overview</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Real-time performance metrics for Aether Electronics.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 border border-primary text-primary font-label-caps text-label-caps rounded-lg hover:bg-primary/5 transition-all">
+<span class="material-symbols-outlined">download</span> Export Data
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-lg shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span> New Entry
+                    </button>
+</div>
+</div>
+<!-- Metric Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+<!-- Card 1 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<span class="font-label-caps text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded-full">+12%</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Products</p>
+<h3 class="text-3xl font-bold text-on-surface mt-1">1,284</h3>
+</div>
+<div class="mt-4 h-8 overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-path" d="M0,15 L10,12 L20,18 L30,5 L40,10 L50,8 L60,15 L70,3 L80,12 L90,10 L100,14" fill="none" stroke="#004ac6" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">ads_click</span>
+</div>
+<span class="font-label-caps text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded-full">+4.2k</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Total Clicks</p>
+<h3 class="text-3xl font-bold text-on-surface mt-1">48.5k</h3>
+</div>
+<div class="mt-4 h-8 overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-path" d="M0,10 L15,15 L30,8 L45,12 L60,5 L75,10 L90,2 L100,8" fill="none" stroke="#855300" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-tertiary/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">payments</span>
+</div>
+<span class="font-label-caps text-[10px] bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded-full">+18%</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Affiliate Revenue</p>
+<h3 class="text-3xl font-bold text-on-surface mt-1">$12,430</h3>
+</div>
+<div class="mt-4 h-8 overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-path" d="M0,18 L20,10 L40,12 L60,2 L80,5 L100,1" fill="none" stroke="#006242" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-card p-6 rounded-xl flex flex-col justify-between group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-error/10 rounded-lg">
+<span class="material-symbols-outlined text-error">analytics</span>
+</div>
+<span class="font-label-caps text-[10px] bg-error-container text-on-error-container px-2 py-1 rounded-full">-0.2%</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase">Conversion Rate</p>
+<h3 class="text-3xl font-bold text-on-surface mt-1">3.42%</h3>
+</div>
+<div class="mt-4 h-8 overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 20">
+<path class="sparkline-path" d="M0,5 L20,8 L40,6 L60,12 L80,10 L100,15" fill="none" stroke="#ba1a1a" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Lower Section Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Recent Activity Table -->
+<div class="lg:col-span-2 glass-card rounded-2xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md">Recent Activity</h4>
+<a class="font-label-caps text-label-caps text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container/50">
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Product Name</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Date Added</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Category</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Aether Pods Pro Max</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Oct 24, 2024</td>
+<td class="px-6 py-4"><span class="spec-chip px-3 py-1 bg-surface-container-high rounded-md text-xs font-semibold">Audio</span></td>
+<td class="px-6 py-4"><span class="text-tertiary flex items-center gap-1 font-semibold text-sm"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Published</span></td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Nexus Gaming Console</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Oct 22, 2024</td>
+<td class="px-6 py-4"><span class="spec-chip px-3 py-1 bg-surface-container-high rounded-md text-xs font-semibold">Gaming</span></td>
+<td class="px-6 py-4"><span class="text-secondary flex items-center gap-1 font-semibold text-sm"><span class="w-2 h-2 rounded-full bg-secondary"></span> Reviewing</span></td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">Vision Book Air 15"</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Oct 20, 2024</td>
+<td class="px-6 py-4"><span class="spec-chip px-3 py-1 bg-surface-container-high rounded-md text-xs font-semibold">Laptops</span></td>
+<td class="px-6 py-4"><span class="text-tertiary flex items-center gap-1 font-semibold text-sm"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Published</span></td>
+</tr>
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="px-6 py-4 font-body-md text-body-md">SmartHub Elite V2</td>
+<td class="px-6 py-4 font-body-md text-body-md text-on-surface-variant">Oct 18, 2024</td>
+<td class="px-6 py-4"><span class="spec-chip px-3 py-1 bg-surface-container-high rounded-md text-xs font-semibold">Home</span></td>
+<td class="px-6 py-4"><span class="text-on-surface-variant/40 flex items-center gap-1 font-semibold text-sm"><span class="w-2 h-2 rounded-full bg-on-surface-variant/40"></span> Draft</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions Panel -->
+<div class="flex flex-col gap-6">
+<div class="glass-card p-6 rounded-2xl">
+<h4 class="font-headline-md text-headline-md mb-4">Quick Actions</h4>
+<div class="flex flex-col gap-3">
+<button class="w-full flex items-center gap-3 p-4 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all group">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">add_box</span>
+</div>
+<div class="text-left">
+<p class="font-label-caps text-label-caps font-bold">Add New Product</p>
+<p class="text-[11px] text-on-surface-variant">Catalog new hardware</p>
+</div>
+</button>
+<button class="w-full flex items-center gap-3 p-4 bg-surface-container hover:bg-surface-container-high rounded-xl transition-all group">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary group-hover:bg-secondary-container group-hover:text-on-secondary-container transition-colors">
+<span class="material-symbols-outlined">open_in_new</span>
+</div>
+<div class="text-left">
+<p class="font-label-caps text-label-caps font-bold">View Site</p>
+<p class="text-[11px] text-on-surface-variant">Live store preview</p>
+</div>
+</button>
+<button class="w-full flex items-center gap-3 p-4 bg-primary text-on-primary rounded-xl transition-all shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5">
+<div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div class="text-left">
+<p class="font-label-caps text-label-caps font-bold">Generate AI Report</p>
+<p class="text-[11px] opacity-80">Insights engine v2.1</p>
+</div>
+</button>
+</div>
+</div>
+<!-- Promo/Status Card -->
+<div class="relative rounded-2xl overflow-hidden h-full min-h-[200px] flex items-end p-6 bg-inverse-surface">
+<img alt="Futuristic Network Representation" class="absolute inset-0 w-full h-full object-cover opacity-40" data-alt="An abstract, futuristic visualization of interconnected digital nodes and data pathways, glowing in soft blue and gold tones against a deep navy background. The image has a shallow depth of field and a high-tech glassmorphic quality, symbolizing advanced system architecture and global connectivity for a high-end electronics brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbnYJ3-kVSuav-RxkHxR25HYRLpWHwqmrRmSybdb6epDkYZuQ8831cEH93tZjsrQdcPa-LAJ-NPfG3OaakMtUH-acuaHMBQQea8bWMGA1l5tcL_DtfM3HduWLIw4QYs4atxUlphqG1KbK7O_ttrtNFQ4Es-WCsRkpyJoMcDuzfF8CS3qpszO9A9aWsJ7UEMQu4An0wmsQMvrgWa88zHuGIL_Kem91OjlNWgNhR15YK-QvZeTSAFX6nzvYkEWj7raXhR6Rfo8Sq64E"/>
+<div class="relative z-10">
+<h5 class="text-white font-bold text-lg mb-2">System Health Optimal</h5>
+<p class="text-white/70 text-sm mb-4">All servers are operating at peak efficiency. 12m since last scan.</p>
+<div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-20 py-section-padding-desktop px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between gap-8 border-t border-outline-variant/10 bg-surface-container-lowest">
+<div>
+<h4 class="font-headline-md text-on-surface mb-2">Aether electronics</h4>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Precision in performance. High-end computing solutions for the visionary professional.</p>
+</div>
+<div class="flex flex-wrap gap-x-12 gap-y-6">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-primary uppercase">Console</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">API Keys</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Webhooks</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-primary uppercase">Company</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+<div class="md:text-right flex flex-col justify-between">
+<p class="text-on-surface-variant font-label-caps text-label-caps">© 2024 Aether Electronics. Precision in performance.</p>
+<div class="flex md:justify-end gap-4 mt-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">shield</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">help_center</span>
+</div>
+</div>
+</footer>
+</div>
+<script>
+        // Micro-interactions and effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hover effect for glass cards
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-4px)';
+                    card.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0px)';
+                });
+            });
+
+            // Simulate real-time metric update
+            setInterval(() => {
+                const randomCard = cards[Math.floor(Math.random() * 4)];
+                const h3 = randomCard.querySelector('h3');
+                if (h3) {
+                    h3.classList.add('opacity-50');
+                    setTimeout(() => h3.classList.remove('opacity-50'), 200);
+                }
+            }, 5000);
+        });
+    </script>
+</body></html>

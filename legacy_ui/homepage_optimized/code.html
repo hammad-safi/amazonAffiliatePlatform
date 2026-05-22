@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether Electronics | Precision Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#faf8ff",
+                    "surface-tint": "#0053db",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#bdffdb",
+                    "surface-container": "#eaedff",
+                    "surface-variant": "#dae2fd",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-bright": "#faf8ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "tertiary-container": "#007d55",
+                    "surface": "#faf8ff",
+                    "secondary-fixed-dim": "#ffb95f",
+                    "on-error-container": "#93000a",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary-fixed": "#2a1700",
+                    "inverse-primary": "#b4c5ff",
+                    "secondary-fixed": "#ffddb8",
+                    "surface-dim": "#d2d9f4",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "outline": "#737686",
+                    "inverse-on-surface": "#eef0ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-surface": "#283044",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container-low": "#f2f3ff",
+                    "on-tertiary-fixed": "#002113",
+                    "on-secondary-container": "#684000",
+                    "outline-variant": "#c3c6d7",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-container": "#fea619",
+                    "primary": "#004ac6",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-surface": "#131b2e",
+                    "on-surface-variant": "#434655",
+                    "tertiary": "#006242",
+                    "on-secondary-fixed-variant": "#653e00",
+                    "primary-container": "#2563eb",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-background": "#131b2e",
+                    "secondary": "#855300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1280px",
+                    "section-padding-mobile": "40px",
+                    "section-padding-desktop": "80px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-16px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12);
+            border-color: rgba(0, 74, 198, 0.2);
+        }
+        .amazon-btn {
+            background: linear-gradient(to bottom, #FBBF24, #F59E0B);
+            transition: all 0.3s ease;
+        }
+        .amazon-btn:hover {
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+            filter: brightness(1.05);
+        }
+        .product-image-container img {
+            transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+        .glass-card:hover .product-image-container img {
+            transform: scale(1.05);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-[30px] border-b border-on-surface/5 shadow-sm h-[72px]">
+<div class="max-w-container-max mx-auto px-gutter h-full flex items-center justify-between">
+<div class="flex items-center gap-8">
+<span class="text-headline-md font-bold tracking-tighter text-on-surface">Aether electronics</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 transition-colors duration-300" href="#">Smartphones</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Laptops</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Gaming</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Audio</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Home</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-variant/30 rounded-full px-4 py-2 border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48 placeholder:text-on-surface-variant/50" placeholder="Search precision gear..." type="text"/>
+</div>
+<button class="p-2 hover:bg-surface-variant/50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">dark_mode</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Filter Bar (Sticky below Nav) -->
+<section class="sticky top-[72px] z-40 bg-background/95 backdrop-blur-md border-b border-outline-variant/10 py-4">
+<div class="max-w-container-max mx-auto px-gutter overflow-x-auto no-scrollbar flex items-center gap-3">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-caps text-label-caps whitespace-nowrap shadow-md">All Products</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Smartphones</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Laptops</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Gaming</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Audio</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Wearables</button>
+<button class="px-6 py-2 rounded-full bg-surface-container hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps whitespace-nowrap">Accessories</button>
+</div>
+</section><section class="bg-background py-2 border-b border-outline-variant/5"><div class="max-w-container-max mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-4"><span class="text-label-caps font-label-caps text-on-surface-variant/60 uppercase">Sort by:</span><div class="flex gap-4"><button class="text-body-md font-semibold text-primary">Latest</button><button class="text-body-md text-on-surface-variant hover:text-on-surface">Popular</button><button class="text-body-md text-on-surface-variant hover:text-on-surface flex items-center gap-1">Price <span class="material-symbols-outlined text-[18px]">unfold_more</span></button></div></div></div></section>
+<main class="max-w-container-max mx-auto px-gutter py-section-padding-desktop">
+<!-- Grid Header -->
+<div class="mb-12 flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Curated Tech.</h1>
+<p class="text-on-surface-variant max-w-xl">Every device hand-picked for architectural integrity, performance ceilings, and visionary design. Experience the edge of innovation.</p>
+</div>
+<div class="hidden md:block">
+<span class="font-label-caps text-label-caps text-on-surface-variant/60 uppercase">Displaying 24 of 142 products <span class="mx-2 text-outline-variant">|</span> Last Updated: May 2024</span>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8">
+<!-- Product Card 1: MacBook -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden group">
+<img class="w-full h-full object-cover" data-alt="A sleek, silver high-end laptop resting on a minimalist white marble desk. The lighting is bright and even, highlighting the metallic texture and precise edges of the device. The background is a clean, out-of-focus modern studio apartment with soft daylight streaming in. The overall mood is sophisticated and productive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB84La_CnBUpUkXCqeboUiH4CQSdIw3JkRvyLkI1PIHVq2q_Q2cgVQUS54HFjeAyVDWhxkkKVwQbaNW9IxFV9Tu_ZM_8lexhGycb3qFnbxnnJ5i8TdW3jVvFEPK_Y9_o5V7DSrMYAXX0dab0XoE4jZ4hmpg8BbDbiyYp_IlNs-DRefDXDKlgE8HldUe-yB-nikr0S6KsRaT9W-iiPuLkJ-OLrgHtyYHyCPVpo0bXowCHnZ7uxSvBvZf5SjrQRJnw49gGoMIjsRQG9U"/>
+<div class="absolute top-4 left-4 flex gap-2">
+<span class="bg-white/90 backdrop-blur text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest text-primary shadow-sm">Premium Choice</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">MacBook Pro M3 Max</h3>
+<span class="text-primary font-bold text-lg">$2,499</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">M3 MAX CHIP</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">120HZ LIQUID RETINA</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">32GB RAM</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">The most powerful laptop ever built for creators, featuring the revolutionary M3 Max architecture and industry-leading battery efficiency.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+<!-- Product Card 2: iPhone -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up shot of a titanium smartphone showing the elegant camera lenses and textured matte glass back. The phone is positioned at a dynamic angle with dramatic shadow and light play. The environment is dark and atmospheric, using cool blue and silver tones to emphasize a futuristic and high-tech feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc6xFj4jOfG67lroSSF0H9qZYJza6t3WoLSXPc_uqsgb7mBRTIWUu12JN7-SmRGvqo_0m14fwZe9O75-ftzF1PhKXJB5JkTVb4rqapjVf0xQoGorQxSHGBEveE7qYxaRhFuVWm9s2cGJ47tZlTrd4azdCq8n9KZqWDSnUAZxVNMVoBYEJviaO38C791U9v8Mu-Rxr5TkR_MHVBqi-A8g6UgXBCZnXLtwtyvVZ7SBZ1oKlxJqXCUIyd28GQP7YQwqNXUjRuOyJPH78"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-sm">Best Seller</span>
+</div>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">iPhone 15 Pro Max</h3>
+<span class="text-primary font-bold text-lg">$1,199</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">TITANIUM</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">A17 PRO</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">5X ZOOM</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">Forged in titanium and featuring the ground-breaking A17 Pro chip, this is the ultimate tool for capture and connection.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+<!-- Product Card 3: Sony Headphones -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional wireless noise-cancelling headphones in a soft matte black finish. They are presented in a clean, high-key studio setup with soft directional light that creates a gentle sheen on the earcups. The composition is minimal and elegant, conveying high-fidelity audio quality and superior craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTI9nf5j1An2CBlAg48iapka6fwF07sySlX6RZgnTLJmRBs37aUua5m6BdO2xgwXh9e29BB5eaZsSCkPul2NTV0PpMvvzYT40gCo9tnVffzzlWvg35a5CCEICPjsu0lxk9TET0VM34DiXozxRyb6FTHFN5UKlyFvepxtXTVvSsyPOOkIxrat9jmI2IZFJR7NrY-Je17s0cMDMHHtU22ncdXF5JEAkfi_j7yfMhkzPA0UOgN33V13-Z9PCjG6cz2O4kckhDSXL2WoU"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Sony WH-1000XM5</h3>
+<span class="text-primary font-bold text-lg">$348</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">ANC KING</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">30H BATTERY</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">LDAC</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">Unprecedented noise cancellation and high-resolution audio. Crafted for the ultimate silent listening experience.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+<!-- Product Card 4: Samsung Ultra -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A premium flagship smartphone in a deep phantom black color, showcasing its large vibrant display with minimal bezels. The phone is floating against a soft gradient background of charcoal and deep purple. The lighting is focused on the screen's clarity and the sleek side profiles. The style is ultra-modern and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdyBGRgjD4qtfix1xAMYaOXtmS2BxhfrijmRfYIEMvueVUJF0b9yTkvvVp50mJ4ZhjEluEKOFOSijL7CQ02SJ-d8KEL6MC2ij3SsoU53Afha9Lgg-X_a2ZV8mQhhgOXoprKofyNvEDuULYTcfzm3ND-HxcGcL8LHTXCMGLk0vog3NYHe-3o1HrQq3e16GjIEmQMC1fH41Crzv1OfE27Q5w-Oalnb9ZYntgFcZ2py8gibSyQYdhKSxuYiLAfClIZ4qd-2mvhfg0kuY"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">Galaxy S24 Ultra</h3>
+<span class="text-primary font-bold text-lg">$1,299</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">AI-POWERED</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">200MP CAM</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">SNAPDRAGON 8 GEN 3</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">Integrated AI features and an unmatched camera system redefine what a smartphone can achieve in 2024.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+<!-- Product Card 5: Gaming Console -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Next-generation white gaming console standing vertically in a minimalist entertainment center. The console has a sleek, curved white exterior with hidden blue lighting glowing from within the vents. The surrounding furniture is dark oak, creating a beautiful contrast. The image captures a clean, high-performance home entertainment setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVPQ7-xdDLRfTOoNyAc2tTPfQsNvT7Nk7COHHvkc9RnaSe88bkHf9qiUXNxMH_iw0H7dEbutDmLatPZ1W5sCV93SSOiHqfF4lM6omSll98p8CDfW4jkK2WfMOaDDwo4aLYAsCpL-vcsaZNZWjz1rGtC9eCJYccrbDlVGha9bt2Mlll5gaj8NP_PVKxQzUUPT4xB3s8IaztPngwP86KejxXKeQlOM9jHzJchEm86985nPLHfp13w8R6GCSNCuepfAkBxctEDGXFSGc"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">PlayStation 5 Slim</h3>
+<span class="text-primary font-bold text-lg">$499</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">4K GAMING</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">RAY TRACING</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">1TB SSD</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">Experience lightning-fast loading and deeper immersion with support for haptic feedback and 3D Audio.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+<!-- Product Card 6: Tablet -->
+<article class="glass-card rounded-2xl overflow-hidden flex flex-col h-full">
+<div class="product-image-container relative h-[320px] bg-surface-container-low overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A powerful digital tablet showing a vibrant graphic design project on its screen. The tablet is held by a hand with a digital stylus resting on the glass. The background is a blurred creative workshop with warm lighting and wooden surfaces. The overall aesthetic is focused on creativity, professional tools, and fluid technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAik_S03gNrldi9L7uocxM2uoVpUgY6rlXtvBETTf3nhKwG0spZxG005zXWlW-b5sTh92jvGPXIiN3L5QJUyjTAA0stgZlwvx0prD1T3zAsGBpgIHwWqOouVs137xicQJ27sWBSPEWg7ZTlT5ihKpc31NUS38N9CnnS7KCBUTv_pCNYM4qnuvjztxXpG8HFsWJOt_TehmE58rf11K6hjaMLcq0KFATVGcGc5ygND4V7iwRofr_HlfhW2VtEp7LIJ8tViJGUN4n4W3Q"/>
+</div>
+<div class="p-8 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline-md text-headline-md text-on-surface">iPad Pro 12.9"</h3>
+<span class="text-primary font-bold text-lg">$1,099</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">MINI-LED</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">M2 CHIP</span>
+<span class="px-2 py-1 rounded-md bg-surface-container-highest text-on-surface-variant font-label-caps text-[10px]">WIFI 6E</span>
+</div>
+<p class="text-on-surface-variant text-body-md line-clamp-2 mb-8">The ultimate tablet experience, pushing the boundaries of what's possible with a Liquid Retina XDR display.</p>
+<div class="mt-auto space-y-3"><button class="w-full py-4 rounded-xl bg-primary text-on-primary font-bold hover:bg-primary/90 transition-all shadow-sm">View Details</button><a class="w-full py-3 rounded-xl border border-outline text-on-surface-variant font-semibold hover:bg-surface-variant/20 transition-colors flex items-center justify-center gap-2" href="#">View on Amazon <span class="material-symbols-outlined text-[18px]">open_in_new</span></a></div>
+</div>
+</article>
+</div>
+<!-- Skeletons / Infinite Scroll Indication -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 opacity-40">
+<div class="rounded-2xl border border-outline-variant/10 overflow-hidden">
+<div class="h-[320px] skeleton"></div>
+<div class="p-8 space-y-4">
+<div class="h-6 w-2/3 skeleton rounded"></div>
+<div class="h-4 w-full skeleton rounded"></div>
+<div class="h-12 w-full skeleton rounded-xl"></div>
+</div>
+</div>
+<div class="hidden md:block rounded-2xl border border-outline-variant/10 overflow-hidden">
+<div class="h-[320px] skeleton"></div>
+<div class="p-8 space-y-4">
+<div class="h-6 w-2/3 skeleton rounded"></div>
+<div class="h-4 w-full skeleton rounded"></div>
+<div class="h-12 w-full skeleton rounded-xl"></div>
+</div>
+</div>
+<div class="hidden lg:block rounded-2xl border border-outline-variant/10 overflow-hidden">
+<div class="h-[320px] skeleton"></div>
+<div class="p-8 space-y-4">
+<div class="h-6 w-2/3 skeleton rounded"></div>
+<div class="h-4 w-full skeleton rounded"></div>
+<div class="h-12 w-full skeleton rounded-xl"></div>
+</div>
+</div>
+</div>
+<!-- Load More Trigger -->
+<div class="flex flex-col items-center mt-20">
+<div class="flex gap-2 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.1s"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.2s"></div>
+<div class="w-2 h-2 rounded-full bg-primary animate-bounce" style="animation-delay: 0.3s"></div>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Discovering more products...</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="py-section-padding-desktop px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between gap-12">
+<div class="max-w-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-4">Aether electronics</h2>
+<p class="text-on-surface-variant text-body-md mb-6">Precision in performance. We specialize in identifying the intersection of technical excellence and aesthetic purity.</p>
+<p class="text-on-surface-variant font-label-caps text-label-caps opacity-60">© 2024 Aether Electronics. Precision in performance.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+<div class="flex flex-col gap-4">
+<span class="font-bold text-on-surface">Shop</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Smartphones</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Laptops</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Audio</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-bold text-on-surface">Legal</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Affiliate Disclosure</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-bold text-on-surface">Support</span>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Shipping Info</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Help Center</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for filter chips
+        const filterButtons = document.querySelectorAll('section button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'shadow-md');
+                    b.classList.add('bg-surface-container', 'text-on-surface-variant');
+                });
+                btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-md');
+            });
+        });
+
+        // Simple scroll observer for header elevation
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg', 'bg-surface/90');
+            } else {
+                header.classList.remove('shadow-lg', 'bg-surface/90');
+            }
+        });
+    </script>
+</body></html>
