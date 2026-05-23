@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-gutter overflow-hidden relative bg-slate-100 dark:bg-zinc-950 transition-colors duration-300">
+    <div className="min-h-screen w-full flex items-center justify-center p-gutter overflow-hidden relative bg-slate-100 dark:bg-zinc-900dark:bg-zinc-950 transition-colors duration-300">
       {/* Background Atmospheric Elements */}
       <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]"></div>
       <div className="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] rounded-full bg-primary/5 blur-[100px]"></div>
@@ -42,7 +42,7 @@ export default function AdminLoginPage() {
       {/* Return to Shop Button */}
       <Link
         href="/"
-        className="absolute top-6 left-6 flex items-center gap-1 text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+        className="absolute top-6 left-6 flex items-center gap-1 text-label-caps font-label-caps text-on-surface-variant dark:text-zinc-400 hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
       >
         <span className="material-symbols-outlined text-[20px]">arrow_back</span>
         Return to Shop
@@ -58,10 +58,10 @@ export default function AdminLoginPage() {
                 offline_bolt
               </span>
             </div>
-            <h1 className="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface tracking-tighter font-extrabold">
+            <h1 className="font-headline-md text-headline-md text-on-surface dark:text-white tracking-tighter font-extrabold">
               Aether electronics
             </h1>
-            <p className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant uppercase tracking-widest text-[10px]">
+            <p className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-widest text-[10px]">
               Admin Console
             </p>
           </div>
@@ -70,13 +70,13 @@ export default function AdminLoginPage() {
           <form className="flex flex-col gap-6" onSubmit={handleLogin}>
             {/* Email Field */}
             <div className="flex flex-col gap-2 group">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant ml-1" htmlFor="email">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 ml-1" htmlFor="email">
                 Corporate Email
               </label>
-              <div className="relative flex items-center border border-outline-variant/30 dark:border-white/10 rounded-lg bg-surface-container-lowest/50 dark:bg-white/5 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
-                <span className="material-symbols-outlined absolute left-4 text-outline dark:text-surface-variant">mail</span>
+              <div className="relative flex items-center border border-outline-variant/30 dark:border-white/10 rounded-lg bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-950/5 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
+                <span className="material-symbols-outlined absolute left-4 text-outline dark:text-zinc-400">mail</span>
                 <input
-                  className="w-full bg-transparent border-none py-4 pl-12 pr-4 text-on-surface dark:text-inverse-on-surface font-body-md focus:outline-none placeholder:text-outline/50 dark:placeholder:text-white/20"
+                  className="w-full bg-transparent border-none py-4 pl-12 pr-4 text-on-surface dark:text-white font-body-md focus:outline-none placeholder:text-outline/50 dark:placeholder:text-white/20"
                   id="email"
                   type="email"
                   value={email}
@@ -90,17 +90,17 @@ export default function AdminLoginPage() {
             {/* Password Field */}
             <div className="flex flex-col gap-2 group">
               <div className="flex justify-between items-center ml-1">
-                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant" htmlFor="password">
+                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400" htmlFor="password">
                   Security Key
                 </label>
                 <a href="#" className="font-label-caps text-label-caps text-primary dark:text-primary-fixed-dim hover:underline">
                   Forgot Password?
                 </a>
               </div>
-              <div className="relative flex items-center border border-outline-variant/30 dark:border-white/10 rounded-lg bg-surface-container-lowest/50 dark:bg-white/5 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
-                <span className="material-symbols-outlined absolute left-4 text-outline dark:text-surface-variant">lock</span>
+              <div className="relative flex items-center border border-outline-variant/30 dark:border-white/10 rounded-lg bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-950/5 focus-within:ring-2 focus-within:ring-primary focus-within:border-primary transition-all">
+                <span className="material-symbols-outlined absolute left-4 text-outline dark:text-zinc-400">lock</span>
                 <input
-                  className="w-full bg-transparent border-none py-4 pl-12 pr-12 text-on-surface dark:text-inverse-on-surface font-body-md focus:outline-none placeholder:text-outline/50 dark:placeholder:text-white/20"
+                  className="w-full bg-transparent border-none py-4 pl-12 pr-12 text-on-surface dark:text-white font-body-md focus:outline-none placeholder:text-outline/50 dark:placeholder:text-white/20"
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 text-outline dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface cursor-pointer"
+                  className="absolute right-4 text-outline dark:text-zinc-400 hover:text-on-surface dark:text-white dark:hover:text-white cursor-pointer"
                 >
                   <span className="material-symbols-outlined">
                     {showPassword ? 'visibility_off' : 'visibility'}
@@ -123,13 +123,13 @@ export default function AdminLoginPage() {
             {/* Remember Me */}
             <div className="flex items-center gap-3 ml-1">
               <input
-                className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 dark:bg-white/5 cursor-pointer"
+                className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 dark:bg-zinc-950/5 cursor-pointer"
                 id="remember"
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
               />
-              <label className="font-body-md text-[14px] text-on-surface-variant dark:text-surface-variant cursor-pointer select-none" htmlFor="remember">
+              <label className="font-body-md text-[14px] text-on-surface-variant dark:text-zinc-400 cursor-pointer select-none" htmlFor="remember">
                 Keep me signed in for 30 days
               </label>
             </div>
@@ -175,7 +175,7 @@ export default function AdminLoginPage() {
 
           {/* Footer Message */}
           <div className="pt-4 border-t border-outline-variant/10 dark:border-white/5 text-center">
-            <p className="font-body-md text-[13px] text-on-surface-variant/70 dark:text-surface-variant/70 leading-relaxed">
+            <p className="font-body-md text-[13px] text-on-surface-variant/70 dark:text-zinc-500 leading-relaxed">
               © 2026 Aether Electronics. Precision in performance. <br />
               Authorized personnel only. Access is monitored.
             </p>

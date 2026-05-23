@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useMemo } from 'react';
 import { useApp } from '@/context/AppContext';
@@ -52,12 +52,12 @@ export default function AdminCategoriesPage() {
   };
 
   return (
-    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-inverse-on-surface pb-12">
+    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-white pb-12">
       {/* Header Section */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="text-display-lg font-bold tracking-tight">Category Management</h2>
-          <p className="text-body-md text-on-surface-variant dark:text-surface-variant/80 mt-2">
+          <p className="text-body-md text-on-surface-variant dark:text-zinc-400 mt-2">
             Organize and manage your product ecosystem architecture.
           </p>
         </div>
@@ -72,15 +72,15 @@ export default function AdminCategoriesPage() {
 
       {/* Inline Adding Panel */}
       {isAdding && (
-        <form onSubmit={handleCreateCategory} className="glass-card rounded-2xl p-6 bg-surface dark:bg-white/5 border border-outline-variant/10 dark:border-white/5 animate-in slide-in-from-top duration-300">
+        <form onSubmit={handleCreateCategory} className="glass-card rounded-2xl p-6 bg-surface dark:bg-zinc-950/5 border border-outline-variant/10 dark:border-white/5 animate-in slide-in-from-top duration-300">
           <h3 className="font-bold text-headline-md mb-4">Create New Category</h3>
           <div className="flex flex-col sm:flex-row gap-4 items-end sm:items-center">
             <div className="flex-1 w-full">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/70 mb-2 block">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-500 mb-2 block">
                 Category Name
               </label>
               <input
-                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-inverse-on-surface font-body-md"
+                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-white font-body-md"
                 placeholder="e.g. Smart Wearables"
                 type="text"
                 value={newCatName}
@@ -98,7 +98,7 @@ export default function AdminCategoriesPage() {
               <button
                 type="button"
                 onClick={() => setIsAdding(false)}
-                className="flex-1 sm:flex-initial px-6 py-3 border border-outline-variant/20 dark:border-white/10 text-on-surface-variant rounded-lg font-bold hover:bg-surface-variant/10 transition-all cursor-pointer"
+                className="flex-1 sm:flex-initial px-6 py-3 border border-outline-variant/20 dark:border-white/10 text-on-surface-variant rounded-lg font-bold hover:bg-surface dark:bg-zinc-950-variant/10 transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -108,13 +108,13 @@ export default function AdminCategoriesPage() {
       )}
 
       {/* Filters & Search Bar */}
-      <div className="bg-surface dark:bg-white/5 p-6 rounded-2xl flex flex-wrap items-center gap-4 border border-outline-variant/10 dark:border-white/5 shadow-sm">
+      <div className="bg-surface dark:bg-zinc-950/5 p-6 rounded-2xl flex flex-wrap items-center gap-4 border border-outline-variant/10 dark:border-white/5 shadow-sm">
         <div className="flex-1 min-w-[300px] relative">
-          <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-surface-variant">
+          <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant dark:text-zinc-400">
             filter_list
           </span>
           <input
-            className="w-full bg-surface-container-low dark:bg-zinc-900 border-none rounded-xl pl-12 pr-4 py-3 text-body-md focus:ring-1 focus:ring-primary/20 text-on-surface dark:text-inverse-on-surface"
+            className="w-full bg-surface-container-low dark:bg-zinc-900 border-none rounded-xl pl-12 pr-4 py-3 text-body-md focus:ring-1 focus:ring-primary/20 text-on-surface dark:text-white"
             placeholder="Filter categories by name or ID..."
             type="text"
             value={filterQuery}
@@ -128,7 +128,7 @@ export default function AdminCategoriesPage() {
         {filteredCategories.map((cat) => {
           const productCount = categoryCounts[cat.id] || 0;
           return (
-            <div key={cat.id} className="glass-card rounded-[2rem] p-8 flex flex-col group bg-surface dark:bg-white/5">
+            <div key={cat.id} className="glass-card rounded-[2rem] p-8 flex flex-col group bg-surface dark:bg-zinc-950/5">
               <div className="flex items-start justify-between mb-4">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
@@ -144,21 +144,21 @@ export default function AdminCategoriesPage() {
                 </div>
               </div>
               
-              <p className="text-body-md text-on-surface-variant dark:text-surface-variant/80 mb-8 leading-relaxed">
+              <p className="text-body-md text-on-surface-variant dark:text-zinc-400 mb-8 leading-relaxed">
                 Management segment mapping dynamic products categorized under the &quot;{cat.name}&quot; taxonomy filter.
               </p>
               
               <div className="mt-auto flex items-center gap-3">
                 <button
                   onClick={() => alert('Category edit placeholder')}
-                  className="flex-grow bg-surface-container-high hover:bg-surface-variant dark:bg-white/5 dark:hover:bg-white/10 text-on-surface dark:text-inverse-on-surface py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-grow bg-surface-container-high hover:bg-surface dark:bg-zinc-950-variant dark:bg-zinc-950/5 dark:hover:bg-white dark:bg-zinc-950/10 text-on-surface dark:text-white py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-lg">edit</span>
                   Edit Name
                 </button>
                 <button
                   onClick={() => handleDelete(cat.id, cat.name)}
-                  className="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 dark:border-white/10 text-on-surface-variant dark:text-surface-variant hover:text-error hover:border-error/30 transition-all cursor-pointer"
+                  className="w-12 h-12 flex items-center justify-center rounded-xl border border-outline-variant/30 dark:border-white/10 text-on-surface-variant dark:text-zinc-400 hover:text-error hover:border-error/30 transition-all cursor-pointer"
                 >
                   <span className="material-symbols-outlined">delete</span>
                 </button>
@@ -177,13 +177,13 @@ export default function AdminCategoriesPage() {
         {/* Add New Empty State Card trigger */}
         <div
           onClick={() => setIsAdding(true)}
-          className="border-2 border-dashed border-outline-variant/30 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center justify-center group hover:border-primary/50 dark:hover:border-primary-fixed-dim/50 transition-all cursor-pointer bg-surface/30 dark:bg-white/5 min-h-[220px]"
+          className="border-2 border-dashed border-outline-variant/30 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center justify-center group hover:border-primary/50 dark:hover:border-primary-fixed-dim/50 transition-all cursor-pointer bg-surface dark:bg-zinc-950/30 dark:bg-zinc-950/5 min-h-[220px]"
         >
           <div className="w-16 h-16 rounded-full bg-primary/5 dark:bg-primary-fixed-dim/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
             <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-3xl">add_circle</span>
           </div>
           <h3 className="font-headline-md text-xl font-bold">Create Category</h3>
-          <p className="text-body-md text-on-surface-variant dark:text-surface-variant/70 text-center mt-2 px-4">
+          <p className="text-body-md text-on-surface-variant dark:text-zinc-500 text-center mt-2 px-4">
             Define a new product segment for the Aether catalog.
           </p>
         </div>

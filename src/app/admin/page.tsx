@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
@@ -52,12 +52,12 @@ export default function AdminOverviewDashboard() {
   };
 
   return (
-    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-inverse-on-surface">
+    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-white">
       {/* Dashboard Welcome Header */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h1 className="text-display-lg font-bold tracking-tight">Overview</h1>
-          <p className="text-on-surface-variant dark:text-surface-variant/80">
+          <p className="text-on-surface-variant dark:text-zinc-400">
             Welcome to the Aether Control Panel. Manage products, categories, and track click metrics.
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function AdminOverviewDashboard() {
         {stats.map((stat, idx) => (
           <div key={idx} className="glass-card rounded-2xl p-6 flex items-center justify-between">
             <div className="flex flex-col gap-2">
-              <span className="text-on-surface-variant dark:text-surface-variant/70 font-label-caps text-label-caps uppercase text-[11px]">
+              <span className="text-on-surface-variant dark:text-zinc-500 font-label-caps text-label-caps uppercase text-[11px]">
                 {stat.name}
               </span>
               <span className="text-[28px] font-extrabold tracking-tight">
@@ -92,12 +92,12 @@ export default function AdminOverviewDashboard() {
       </div>
 
       {/* Product Listing Datatable Card */}
-      <div className="glass-card rounded-2xl overflow-hidden flex flex-col border border-outline-variant/10 dark:border-white/5 bg-surface dark:bg-white/5 w-full">
+      <div className="glass-card rounded-2xl overflow-hidden flex flex-col border border-outline-variant/10 dark:border-white/5 bg-surface dark:bg-zinc-950/5 w-full">
         {/* Table Header */}
-        <div className="px-8 py-6 border-b border-outline-variant/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-low/30 dark:bg-black/5">
+        <div className="px-8 py-6 border-b border-outline-variant/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-low dark:bg-zinc-900/30 dark:bg-black/5">
           <div>
             <h3 className="text-headline-md font-bold">Catalog Management</h3>
-            <p className="text-[13px] text-on-surface-variant dark:text-surface-variant/70 mt-1">
+            <p className="text-[13px] text-on-surface-variant dark:text-zinc-500 mt-1">
               Add, inspect, or delete devices registered in the storefront registry.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function AdminOverviewDashboard() {
         <div className="overflow-x-auto w-full no-scrollbar">
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-outline-variant/10 dark:border-white/5 text-[11px] font-label-caps text-on-surface-variant dark:text-surface-variant uppercase tracking-wider bg-surface-container/20 dark:bg-black/10">
+              <tr className="border-b border-outline-variant/10 dark:border-white/5 text-[11px] font-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider bg-surface-container dark:bg-zinc-900/20 dark:bg-black/10">
                 <th className="px-8 py-4">Item Name</th>
                 <th className="px-6 py-4">Category</th>
                 <th className="px-6 py-4">Price</th>
@@ -120,11 +120,11 @@ export default function AdminOverviewDashboard() {
             </thead>
             <tbody className="divide-y divide-outline-variant/10 dark:divide-white/5">
               {products.map((product) => (
-                <tr key={product.id} className="hover:bg-surface-container-low/20 dark:hover:bg-white/5 transition-colors">
+                <tr key={product.id} className="hover:bg-surface-container-low dark:bg-zinc-900/20 dark:hover:dark:bg-zinc-950/5 transition-colors">
                   <td className="px-8 py-5">
                     <div className="flex items-center gap-4">
                       {/* Product Thumbnail */}
-                      <div className="w-12 h-12 rounded-lg bg-surface-container dark:bg-white/5 overflow-hidden flex items-center justify-center p-2 border border-outline-variant/20 dark:border-white/5">
+                      <div className="w-12 h-12 rounded-lg bg-surface-container dark:bg-zinc-950/5 overflow-hidden flex items-center justify-center p-2 border border-outline-variant/20 dark:border-white/5">
                         {product.images && product.images[0] ? (
                           <img
                             src={product.images[0]}
@@ -136,17 +136,17 @@ export default function AdminOverviewDashboard() {
                         )}
                       </div>
                       <div className="flex flex-col">
-                        <span className="font-semibold text-body-md text-on-surface dark:text-inverse-on-surface">
+                        <span className="font-semibold text-body-md text-on-surface dark:text-white">
                           {product.title}
                         </span>
-                        <span className="text-[12px] text-on-surface-variant dark:text-surface-variant/70 max-w-[240px] truncate">
+                        <span className="text-[12px] text-on-surface-variant dark:text-zinc-500 max-w-[240px] truncate">
                           {product.shortDescription}
                         </span>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-5">
-                    <span className="capitalize px-2.5 py-1 text-[11px] font-bold rounded bg-surface-container-highest dark:bg-white/5 text-on-surface-variant dark:text-surface-variant font-label-caps">
+                    <span className="capitalize px-2.5 py-1 text-[11px] font-bold rounded bg-surface-container-highest dark:bg-zinc-950/5 text-on-surface-variant dark:text-zinc-400 font-label-caps">
                       {product.category}
                     </span>
                   </td>
@@ -164,14 +164,14 @@ export default function AdminOverviewDashboard() {
                       <Link
                         href={`/product/${product.id}`}
                         target="_blank"
-                        className="p-2 text-on-surface-variant hover:text-primary dark:text-surface-variant dark:hover:text-primary-fixed-dim rounded-lg hover:bg-surface-variant/30 dark:hover:bg-white/5 transition-colors flex items-center justify-center"
+                        className="p-2 text-on-surface-variant hover:text-primary dark:text-zinc-400 dark:hover:text-primary-fixed-dim rounded-lg hover:bg-surface dark:bg-zinc-950-variant/30 dark:hover:dark:bg-zinc-950/5 transition-colors flex items-center justify-center"
                         title="View Storefront Page"
                       >
                         <span className="material-symbols-outlined text-[20px]">open_in_new</span>
                       </Link>
                       <button
                         onClick={() => handleDelete(product.id, product.title)}
-                        className="p-2 text-on-surface-variant hover:text-error dark:text-surface-variant dark:hover:text-error rounded-lg hover:bg-error-container/10 transition-colors flex items-center justify-center cursor-pointer"
+                        className="p-2 text-on-surface-variant hover:text-error dark:text-zinc-400 dark:hover:text-error rounded-lg hover:bg-error-container/10 transition-colors flex items-center justify-center cursor-pointer"
                         title="Delete Product"
                       >
                         <span className="material-symbols-outlined text-[20px]">delete</span>

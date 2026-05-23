@@ -15,7 +15,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   // Return skeleton while database hydrates
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background text-on-surface dark:bg-zinc-950 dark:text-zinc-100">
+      <div className="min-h-screen flex items-center justify-center bg-background text-on-surface dark:text-white dark:bg-neutral-950 dark:text-white">
         <div className="flex flex-col items-center gap-4">
           <span className="material-symbols-outlined animate-spin text-[48px] text-primary">sync</span>
           <p className="font-label-caps text-label-caps tracking-widest text-on-surface-variant">Loading Premium Gear...</p>
@@ -43,9 +43,9 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     <>
       <TopNavBar />
 
-      <main className="flex-grow max-w-container-max mx-auto px-gutter py-8 mt-[72px] w-full text-on-surface dark:text-inverse-on-surface transition-colors duration-300">
+      <main className="flex-grow max-w-container-max mx-auto px-gutter py-8 mt-[72px] w-full text-on-surface dark:text-white transition-colors duration-300">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 mb-12 text-on-surface-variant dark:text-surface-variant font-label-caps text-label-caps opacity-60">
+        <nav className="flex items-center gap-2 mb-12 text-on-surface-variant dark:text-zinc-400 font-label-caps text-label-caps opacity-60">
           <Link href="/" className="hover:text-primary dark:hover:text-primary-fixed-dim transition-colors">
             Home
           </Link>
@@ -54,7 +54,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             {product.category}
           </button>
           <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <span className="text-on-surface dark:text-inverse-on-surface font-semibold truncate max-w-[200px]">
+          <span className="text-on-surface dark:text-white font-semibold truncate max-w-[200px]">
             {product.title}
           </span>
         </nav>
@@ -114,7 +114,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <div className="flex items-center gap-4 mb-8">
               <span className="text-[32px] font-bold">${product.price.toLocaleString()}</span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-on-surface-variant dark:text-surface-variant line-through text-lg">
+                <span className="text-on-surface-variant dark:text-zinc-400 line-through text-lg">
                   ${product.originalPrice.toLocaleString()}
                 </span>
               )}
@@ -123,15 +123,15 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <ul className="space-y-4 mb-10">
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim">check_circle</span>
-                <span className="text-on-surface-variant dark:text-surface-variant/80">{product.shortDescription}</span>
+                <span className="text-on-surface-variant dark:text-zinc-400">{product.shortDescription}</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim">check_circle</span>
-                <span className="text-on-surface-variant dark:text-surface-variant/80">Affiliate Verified Premium Gear</span>
+                <span className="text-on-surface-variant dark:text-zinc-400">Affiliate Verified Premium Gear</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim">check_circle</span>
-                <span className="text-on-surface-variant dark:text-surface-variant/80">Available immediately via affiliate link</span>
+                <span className="text-on-surface-variant dark:text-zinc-400">Available immediately via affiliate link</span>
               </li>
             </ul>
 
@@ -164,17 +164,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <div className="glass-card p-10 rounded-2xl text-center">
               <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[48px] mb-6">bolt</span>
               <h3 className="font-headline-md text-headline-md font-semibold mb-3">Architectural Integrity</h3>
-              <p className="text-on-surface-variant dark:text-surface-variant/80">Precision engineering combined with high-grade premium components for ultimate longevity.</p>
+              <p className="text-on-surface-variant dark:text-zinc-400">Precision engineering combined with high-grade premium components for ultimate longevity.</p>
             </div>
             <div className="glass-card p-10 rounded-2xl text-center">
               <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[48px] mb-6">workspace_premium</span>
               <h3 className="font-headline-md text-headline-md font-semibold mb-3">Uncompromising Performance</h3>
-              <p className="text-on-surface-variant dark:text-surface-variant/80">Designed specifically for maximum efficiency, handling heavy technical workloads with ease.</p>
+              <p className="text-on-surface-variant dark:text-zinc-400">Designed specifically for maximum efficiency, handling heavy technical workloads with ease.</p>
             </div>
             <div className="glass-card p-10 rounded-2xl text-center">
               <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-[48px] mb-6">brush</span>
               <h3 className="font-headline-md text-headline-md font-semibold mb-3">Aesthetic Perfection</h3>
-              <p className="text-on-surface-variant dark:text-surface-variant/80">Striking a careful balance between minimal forms and maximum capability.</p>
+              <p className="text-on-surface-variant dark:text-zinc-400">Striking a careful balance between minimal forms and maximum capability.</p>
             </div>
           </div>
 
@@ -188,7 +188,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                 <tbody>
                   {Object.entries(product.specifications).map(([key, val], idx) => (
                     <tr key={idx} className="border-b border-on-surface/5 dark:border-white/5">
-                      <td className="px-8 py-4 font-bold text-on-surface-variant dark:text-surface-variant">{key}</td>
+                      <td className="px-8 py-4 font-bold text-on-surface-variant dark:text-zinc-400">{key}</td>
                       <td className="px-8 py-4">{val}</td>
                     </tr>
                   ))}
@@ -258,7 +258,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
                     )}
                   </div>
                   <h4 className="font-bold mb-1 line-clamp-1">{relProduct.title}</h4>
-                  <p className="text-on-surface-variant dark:text-surface-variant/80 text-label-caps mb-4 capitalize">
+                  <p className="text-on-surface-variant dark:text-zinc-400 text-label-caps mb-4 capitalize">
                     {relProduct.category}
                   </p>
                   <div className="flex justify-between items-center mt-auto">

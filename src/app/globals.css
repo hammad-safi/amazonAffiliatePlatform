@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-background: #faf8ff;
   --color-surface-tint: #0053db;
@@ -58,6 +60,43 @@
   --spacing-gutter: 24px;
 
   --font-sans: 'Inter', sans-serif;
+}
+
+.dark {
+  --color-background: #06070f;
+  --color-surface: #0c1224;
+  --color-surface-container: #111827;
+  --color-surface-container-low: #0f172a;
+  --color-surface-container-high: #111827;
+  --color-surface-container-highest: #111827;
+  --color-surface-variant: #1f2937;
+  --color-surface-bright: #111827;
+  --color-on-surface: #f8fafc;
+  --color-on-surface-variant: #cbd5e1;
+  --color-background: #02040a;
+  --color-inverse-surface: #f8fafc;
+  --color-inverse-on-surface: #0f172a;
+  --color-outline: #9ca3af;
+  --color-outline-variant: #9ca3af;
+  --color-on-background: #e2e8f0;
+  --color-primary: #93c5fd;
+  --color-primary-fixed: #dbe1ff;
+  --color-primary-fixed-dim: #93c5fd;
+  --color-secondary: #fbbf24;
+  --color-secondary-fixed-dim: #fcd34d;
+  --color-tertiary: #6ee7b7;
+  --color-tertiary-fixed-dim: #4ade80;
+  --color-error: #f87171;
+  --color-on-error: #000000;
+  --color-on-primary: #0f172a;
+  --color-on-secondary: #0f172a;
+  --color-on-tertiary: #000000;
+  --color-on-tertiary-container: #bdffdb;
+  --color-secondary-container: #a16207;
+  --color-on-secondary-fixed-variant: #713f12;
+  --color-on-primary-fixed: #00174b;
+  --color-on-tertiary-fixed-variant: #d1fae5;
+  --color-surface-tint: #93c5fd;
 }
 
 @layer utilities {

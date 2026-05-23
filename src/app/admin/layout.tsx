@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -39,7 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   // Loading spinner during auth check
   if (loading) {
     return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-slate-50 dark:bg-zinc-950 text-on-surface dark:text-inverse-on-surface">
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-neutral-50 dark:bg-neutral-900 text-on-surface dark:text-white">
         <div className="flex flex-col items-center gap-4">
           <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
           <p className="font-label-caps text-label-caps tracking-widest text-on-surface-variant/70">
@@ -57,7 +57,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   // Double nav dashboard for all other admin routes
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-zinc-950 transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-neutral-50 dark:bg-neutral-900 transition-colors duration-300">
       <TopNavBar />
       <div className="flex flex-col md:flex-row flex-grow pt-[72px] h-[calc(100vh-72px)] overflow-hidden">
         <AdminSidebar />

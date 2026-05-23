@@ -3,15 +3,18 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useTheme } from '@/context/ThemeContext';
 import { useApp } from '@/context/AppContext';
 
 export default function TopNavBar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
   const { searchQuery, setSearchQuery, categories, activeCategory, setActiveCategory } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleToggleTheme = () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  };
 
   const isAdmin = pathname?.startsWith('/admin');
 
@@ -23,17 +26,17 @@ export default function TopNavBar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 dark:bg-inverse-surface/80 backdrop-blur-[30px] border-b border-on-surface/5 dark:border-white/5 shadow-sm h-[72px] transition-colors duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-[30px] border-b border-black/[0.06] dark:border-white/[0.06] shadow-sm h-[72px] transition-colors duration-300">
       <div className="max-w-container-max mx-auto px-gutter h-full flex items-center justify-between">
         {/* Brand / Logo */}
         <div className="flex items-center gap-8">
-          <Link href="/" className="text-headline-md font-bold tracking-tighter text-on-surface dark:text-inverse-on-surface hover:opacity-90">
+          <Link href="/" className="text-headline-md font-bold tracking-tighter text-neutral-900 dark:text-white hover:opacity-90">
             Sigma electronics
           </Link>
 
           {/* Admin Nav Link indicator */}
           {isAdmin && (
-            <span className="hidden md:inline-block bg-primary/10 dark:bg-primary-fixed-dim/10 text-primary dark:text-primary-fixed-dim font-label-caps text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+            <span className="hidden md:inline-block bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-label-caps text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
               Control Panel
             </span>
           )}
@@ -43,10 +46,10 @@ export default function TopNavBar() {
         <div className="flex items-center gap-4">
           {/* Search Bar (Hidden in Admin, Hidden on Mobile) */}
           {!isAdmin && (
-            <div className="hidden lg:flex items-center bg-surface-variant/30 dark:bg-white/5 rounded-full px-4 py-2 border border-outline-variant/20 dark:border-white/10">
-              <span className="material-symbols-outlined text-on-surface-variant dark:text-surface-variant text-[20px] mr-2">search</span>
+            <div className="hidden lg:flex items-center bg-neutral-100 dark:bg-white/[0.06] rounded-full px-4 py-2 border border-black/[0.06] dark:border-white/[0.08]">
+              <span className="material-symbols-outlined text-neutral-400 dark:text-zinc-500 text-[20px] mr-2">search</span>
               <input
-                className="bg-transparent border-none focus:outline-none focus:ring-0 text-body-md w-48 placeholder:text-on-surface-variant/50 dark:placeholder:text-white/30 text-on-surface dark:text-inverse-on-surface"
+                className="bg-transparent border-none focus:outline-none focus:ring-0 text-body-md w-48 placeholder:text-neutral-400 dark:placeholder:text-zinc-500 text-neutral-900 dark:text-white"
                 placeholder="Search Sigma gear..."
                 type="text"
                 value={searchQuery}
@@ -57,20 +60,20 @@ export default function TopNavBar() {
 
           {/* Theme Toggle Button */}
           <button
-            onClick={toggleTheme}
-            className="p-2 hover:bg-surface-variant/50 dark:hover:bg-white/10 rounded-full transition-all active:scale-95 text-on-surface-variant dark:text-primary-fixed-dim cursor-pointer"
+            onClick={handleToggleTheme}
+            className="p-2 hover:bg-neutral-100 dark:hover:bg-white/[0.08] rounded-full transition-all active:scale-95 text-neutral-500 dark:text-zinc-400 cursor-pointer"
             aria-label="Toggle dark mode"
+            title="Toggle dark mode"
           >
-            <span className="material-symbols-outlined">
-              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
-            </span>
+            <span className="material-symbols-outlined dark:hidden">dark_mode</span>
+            <span className="material-symbols-outlined hidden dark:inline">light_mode</span>
           </button>
 
           {/* Admin Portal Shortcut / Return Storefront */}
           {isAdmin ? (
             <Link
               href="/"
-              className="hidden md:flex items-center gap-1 text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+              className="hidden md:flex items-center gap-1 text-label-caps font-label-caps text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors"
             >
               <span className="material-symbols-outlined text-[18px]">storefront</span>
               Shop
@@ -78,7 +81,7 @@ export default function TopNavBar() {
           ) : (
             <Link
               href="/admin"
-              className="hidden md:flex items-center gap-1 text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors"
+              className="hidden md:flex items-center gap-1 text-label-caps font-label-caps text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors"
             >
               <span className="material-symbols-outlined text-[18px]">admin_panel_settings</span>
               Admin
@@ -88,7 +91,7 @@ export default function TopNavBar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 hover:bg-surface-variant/50 dark:hover:bg-white/10 rounded-full text-on-surface-variant dark:text-inverse-on-surface cursor-pointer"
+            className="md:hidden p-2 hover:bg-neutral-100 dark:hover:bg-white/[0.08] rounded-full text-neutral-500 dark:text-zinc-400 cursor-pointer"
           >
             <span className="material-symbols-outlined">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -99,13 +102,13 @@ export default function TopNavBar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-[72px] left-0 right-0 bg-surface dark:bg-inverse-surface border-b border-on-surface/5 dark:border-white/5 py-4 px-6 shadow-xl flex flex-col gap-4 animate-in slide-in-from-top duration-300">
+        <div className="md:hidden absolute top-[72px] left-0 right-0 bg-white dark:bg-zinc-950 border-b border-black/[0.06] dark:border-white/[0.06] py-4 px-6 shadow-xl flex flex-col gap-4 animate-in slide-in-from-top duration-300">
           {/* Mobile Search */}
           {!isAdmin && (
-            <div className="flex items-center bg-surface-variant/30 dark:bg-white/5 rounded-full px-4 py-2 border border-outline-variant/20 dark:border-white/10 w-full">
-              <span className="material-symbols-outlined text-on-surface-variant dark:text-surface-variant text-[20px] mr-2">search</span>
+            <div className="flex items-center bg-neutral-100 dark:bg-white/[0.06] rounded-full px-4 py-2 border border-black/[0.06] dark:border-white/[0.08] w-full">
+              <span className="material-symbols-outlined text-neutral-400 dark:text-zinc-500 text-[20px] mr-2">search</span>
               <input
-                className="bg-transparent border-none focus:outline-none focus:ring-0 text-body-md w-full placeholder:text-on-surface-variant/50 dark:placeholder:text-white/30 text-on-surface dark:text-inverse-on-surface"
+                className="bg-transparent border-none focus:outline-none focus:ring-0 text-body-md w-full placeholder:text-neutral-400 dark:placeholder:text-zinc-500 text-neutral-900 dark:text-white"
                 placeholder="Search Sigma gear..."
                 type="text"
                 value={searchQuery}
@@ -114,14 +117,13 @@ export default function TopNavBar() {
             </div>
           )}
 
-
           {/* Mobile Admin Link */}
-          <div className="border-t border-outline-variant/10 dark:border-white/5 pt-4 flex flex-col gap-2">
+          <div className="border-t border-black/[0.06] dark:border-white/[0.06] pt-4 flex flex-col gap-2">
             {isAdmin ? (
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 py-2 font-semibold text-body-md text-on-surface dark:text-inverse-on-surface"
+                className="flex items-center gap-2 py-2 font-semibold text-body-md text-neutral-900 dark:text-white"
               >
                 <span className="material-symbols-outlined">storefront</span>
                 Storefront
@@ -130,7 +132,7 @@ export default function TopNavBar() {
               <Link
                 href="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 py-2 font-semibold text-body-md text-on-surface dark:text-inverse-on-surface"
+                className="flex items-center gap-2 py-2 font-semibold text-body-md text-neutral-900 dark:text-white"
               >
                 <span className="material-symbols-outlined">admin_panel_settings</span>
                 Admin Panel

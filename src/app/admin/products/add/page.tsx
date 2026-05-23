@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -431,11 +431,11 @@ export default function AIAddProductPage() {
   };
 
   return (
-    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-inverse-on-surface pb-12 transition-all">
+    <div className="flex flex-col gap-8 w-full text-on-surface dark:text-white pb-12 transition-all">
       {/* Header */}
       <div>
         <h1 className="text-display-lg font-bold tracking-tight">AI Add Product</h1>
-        <p className="text-on-surface-variant dark:text-surface-variant/80 mt-1">
+        <p className="text-on-surface-variant dark:text-zinc-400 mt-1">
           Publish premium affiliate products easily. Ingest specifications manually, then trigger Aether Gemini AI to craft high-converting copy!
         </p>
       </div>
@@ -447,7 +447,7 @@ export default function AIAddProductPage() {
             <span className="material-symbols-outlined text-[28px]" style={{ fontVariationSettings: "'FILL' 1" }}>offline_bolt</span>
             Aether AI Console
           </h2>
-          <p className="text-on-surface-variant dark:text-surface-variant/80 mt-1">
+          <p className="text-on-surface-variant dark:text-zinc-400 mt-1">
             Complete Step 1 (Upload Main Image), Step 2 (Amazon link), and Step 3 (Title & Category) below, then click to generate high-fidelity draft contents.
           </p>
         </div>
@@ -507,11 +507,11 @@ export default function AIAddProductPage() {
             <div className="space-y-6">
               {/* Product Title */}
               <div className="space-y-2">
-                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80">
+                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400">
                   Product Title *
                 </label>
                 <input
-                  className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-white font-body-md"
                   placeholder="e.g. Aether Headphones Pro 2026"
                   type="text"
                   value={title}
@@ -523,11 +523,11 @@ export default function AIAddProductPage() {
               {/* Price & Brand Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80">
+                  <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400">
                     Price ($) *
                   </label>
                   <input
-                    className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-inverse-on-surface font-body-md"
+                    className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-white font-body-md"
                     placeholder="e.g. 299"
                     type="number"
                     value={price}
@@ -536,11 +536,11 @@ export default function AIAddProductPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80">
+                  <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400">
                     Brand (Optional)
                   </label>
                   <input
-                    className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-inverse-on-surface font-body-md"
+                    className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-white font-body-md"
                     placeholder="e.g. Aether"
                     type="text"
                     value={brand}
@@ -551,11 +551,11 @@ export default function AIAddProductPage() {
 
               {/* Category */}
               <div className="space-y-2">
-                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80">
+                <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400">
                   Storefront Category *
                 </label>
                 <select
-                  className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md cursor-pointer"
+                  className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md cursor-pointer"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
@@ -596,11 +596,11 @@ export default function AIAddProductPage() {
 
             {/* Product short description */}
             <div className="space-y-2">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400">
                 Product short description (AI Generated & Editable)
               </label>
               <textarea
-                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-inverse-on-surface font-body-md"
+                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-primary text-on-surface dark:text-white font-body-md"
                 rows={3}
                 placeholder="AI will generate a premium product summary copy..."
                 value={shortDescription}
@@ -610,14 +610,14 @@ export default function AIAddProductPage() {
 
             {/* Features list */}
             <div className="space-y-4">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 block">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 block">
                 Highlighted Features
               </label>
               <div className="space-y-2">
                 {features.map((feature, idx) => (
                   <div key={idx} className="flex gap-2">
                     <input
-                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                       type="text"
                       value={feature}
                       onChange={(e) => {
@@ -638,7 +638,7 @@ export default function AIAddProductPage() {
               </div>
               <div className="flex gap-2 pt-1">
                 <input
-                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                   placeholder="Insert highlight feature..."
                   value={newFeature}
                   onChange={(e) => setNewFeature(e.target.value)}
@@ -655,14 +655,14 @@ export default function AIAddProductPage() {
 
             {/* Pros list */}
             <div className="space-y-4 border-t border-outline-variant/10 dark:border-white/5 pt-6">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 block">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 block">
                 Pros & Advantages
               </label>
               <div className="space-y-2">
                 {advantages.map((adv, idx) => (
                   <div key={idx} className="flex gap-2">
                     <input
-                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                       type="text"
                       value={adv}
                       onChange={(e) => {
@@ -683,7 +683,7 @@ export default function AIAddProductPage() {
               </div>
               <div className="flex gap-2 pt-1">
                 <input
-                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                   placeholder="Insert advantage..."
                   value={newAdvantage}
                   onChange={(e) => setNewAdvantage(e.target.value)}
@@ -700,14 +700,14 @@ export default function AIAddProductPage() {
 
             {/* Cons list */}
             <div className="space-y-4">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 block">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 block">
                 Cons & Considerations
               </label>
               <div className="space-y-2">
                 {considerations.map((con, idx) => (
                   <div key={idx} className="flex gap-2">
                     <input
-                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                      className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                       type="text"
                       value={con}
                       onChange={(e) => {
@@ -728,7 +728,7 @@ export default function AIAddProductPage() {
               </div>
               <div className="flex gap-2 pt-1">
                 <input
-                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                   placeholder="Insert consideration..."
                   value={newConsideration}
                   onChange={(e) => setNewConsideration(e.target.value)}
@@ -745,13 +745,13 @@ export default function AIAddProductPage() {
 
             {/* Specs Table */}
             <div className="space-y-4 border-t border-outline-variant/10 dark:border-white/5 pt-6">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 block">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 block">
                 Technical Specifications (Step 3 Optional Manual Specs)
               </label>
               <div className="overflow-hidden border border-outline-variant/10 dark:border-white/5 rounded-xl bg-surface-container-low dark:bg-white/5">
                 <table className="w-full text-left border-collapse">
                   <thead className="bg-on-surface/5 dark:bg-white/5 border-b border-outline-variant/10 dark:border-white/5">
-                    <tr className="text-[11px] font-label-caps text-on-surface-variant dark:text-surface-variant uppercase tracking-wider">
+                    <tr className="text-[11px] font-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-wider">
                       <th className="p-3 pl-6">Property</th>
                       <th className="p-3">Value</th>
                       <th className="p-3 text-right pr-6">Action</th>
@@ -760,10 +760,10 @@ export default function AIAddProductPage() {
                   <tbody className="divide-y divide-outline-variant/10 dark:divide-white/5">
                     {specs.map((spec, idx) => (
                       <tr key={idx}>
-                        <td className="p-3 pl-6 font-semibold text-on-surface-variant dark:text-surface-variant/80">{spec.property}</td>
+                        <td className="p-3 pl-6 font-semibold text-on-surface-variant dark:text-zinc-400">{spec.property}</td>
                         <td className="p-3">
                           <input
-                            className="w-full bg-transparent border-none focus:ring-0 p-0 text-body-md text-on-surface dark:text-inverse-on-surface"
+                            className="w-full bg-transparent border-none focus:ring-0 p-0 text-body-md text-on-surface dark:text-white"
                             value={spec.value}
                             onChange={(e) => {
                               const updated = [...specs];
@@ -789,13 +789,13 @@ export default function AIAddProductPage() {
 
               <div className="flex gap-2 pt-2">
                 <input
-                  className="w-1/3 border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="w-1/3 border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                   placeholder="Property name (e.g. Color)"
                   value={newSpecProp}
                   onChange={(e) => setNewSpecProp(e.target.value)}
                 />
                 <input
-                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-inverse-on-surface font-body-md"
+                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-3 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-on-surface dark:text-white font-body-md"
                   placeholder="Value (e.g. Jet Black)"
                   value={newSpecVal}
                   onChange={(e) => setNewSpecVal(e.target.value)}
@@ -816,7 +816,7 @@ export default function AIAddProductPage() {
         <div className="lg:col-span-1 space-y-6">
           {/* Step 1 Main image upload url */}
           <div className="glass-card border border-outline-variant/10 dark:border-white/5 rounded-2xl p-6 bg-surface dark:bg-white/5 space-y-4">
-            <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 uppercase tracking-widest border-b border-outline-variant/10 dark:border-white/5 pb-2">
+            <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-widest border-b border-outline-variant/10 dark:border-white/5 pb-2">
               Step 1: Main Image Link
             </h4>
             
@@ -870,11 +870,11 @@ export default function AIAddProductPage() {
             )}
 
             <div className="space-y-2">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 text-[10px]">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 text-[10px]">
                 Main Image URL ({galleryImages.length > 0 ? `${galleryImages.length} images in gallery` : 'no images yet'})
               </label>
               <input
-                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2.5 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-inverse-on-surface"
+                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2.5 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-white"
                 placeholder="Paste product image URL or generate with AI above..."
                 type="text"
                 value={galleryImages[0] || ''}
@@ -913,15 +913,15 @@ export default function AIAddProductPage() {
 
           {/* Step 2 Affiliate links */}
           <div className="glass-card border border-outline-variant/10 dark:border-white/5 rounded-2xl p-6 bg-surface dark:bg-white/5 space-y-4">
-            <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 uppercase tracking-widest border-b border-outline-variant/10 dark:border-white/5 pb-2">
+            <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-widest border-b border-outline-variant/10 dark:border-white/5 pb-2">
               Step 2: Amazon Affiliate Link
             </h4>
             <div className="space-y-2">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 text-[10px]">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 text-[10px]">
                 Amazon Direct URL *
               </label>
               <input
-                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2.5 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-inverse-on-surface"
+                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2.5 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-white"
                 placeholder="https://www.amazon.com/dp/..."
                 type="text"
                 value={amazonUrl}
@@ -934,7 +934,7 @@ export default function AIAddProductPage() {
           {/* SEO keywords & SEO description generated */}
           <div className="glass-card border border-outline-variant/10 dark:border-white/5 rounded-2xl p-6 bg-surface dark:bg-white/5 space-y-4">
             <div className="flex justify-between items-center border-b border-outline-variant/10 dark:border-white/5 pb-2">
-              <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 uppercase tracking-widest">
+              <h4 className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 uppercase tracking-widest">
                 Step 5: AI SEO Meta Settings
               </h4>
               <button
@@ -947,11 +947,11 @@ export default function AIAddProductPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 text-[10px]">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 text-[10px]">
                 SEO Meta Description
               </label>
               <textarea
-                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-inverse-on-surface"
+                className="w-full border border-outline-variant/30 dark:border-white/10 rounded-lg p-2 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-white"
                 rows={2}
                 placeholder="SEO meta description..."
                 value={seoDescription}
@@ -960,7 +960,7 @@ export default function AIAddProductPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-surface-variant/80 text-[10px]">
+              <label className="font-label-caps text-label-caps text-on-surface-variant dark:text-zinc-400 text-[10px]">
                 Keywords (Tags)
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -982,7 +982,7 @@ export default function AIAddProductPage() {
               </div>
               <div className="flex gap-2 pt-1">
                 <input
-                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-1.5 bg-surface-container-lowest/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-inverse-on-surface"
+                  className="flex-grow border border-outline-variant/30 dark:border-white/10 rounded-lg p-1.5 bg-surface-container-low dark:bg-zinc-900est/50 dark:bg-zinc-900 focus:outline-none text-[12px] text-on-surface dark:text-white"
                   placeholder="e.g. 120HZ"
                   value={newTag}
                   onChange={(e) => setNewTag(e.target.value)}
