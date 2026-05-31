@@ -34,6 +34,13 @@ export default function TopNavBar() {
             Sigma electronics
           </Link>
 
+          {/* Primary site links (desktop) */}
+          <nav className="hidden lg:flex items-center gap-4">
+            <Link href="/contact" className={`text-sm text-neutral-600 dark:text-zinc-400 hover:text-primary`}>Contact</Link>
+            <Link href="/terms" className={`text-sm text-neutral-600 dark:text-zinc-400 hover:text-primary`}>Terms</Link>
+            <Link href="/privacy" className={`text-sm text-neutral-600 dark:text-zinc-400 hover:text-primary`}>Privacy</Link>
+          </nav>
+
           {/* Admin Nav Link indicator */}
           {isAdmin && (
             <span className="hidden md:inline-block bg-primary/10 dark:bg-blue-500/20 text-primary dark:text-blue-400 font-label-caps text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">

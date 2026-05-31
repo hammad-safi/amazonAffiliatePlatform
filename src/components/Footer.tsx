@@ -26,15 +26,16 @@ export default function Footer() {
 
           <div className="flex flex-col gap-4">
             <span className="font-bold text-neutral-900 dark:text-white font-body-lg">Legal</span>
-            <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Privacy Policy</a>
-            <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Terms of Service</a>
+            <a href="/privacy" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Privacy Policy</a>
+            <a href="/disclaimer" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Disclaimer</a>
+            <a href="/terms" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Terms of Service</a>
             <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Affiliate Disclosure</a>
           </div>
 
           <div className="flex flex-col gap-4">
             <span className="font-bold text-neutral-900 dark:text-white font-body-lg">Support</span>
-            <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Contact Us</a>
-            <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Shipping Info</a>
+            <a href="/contact" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Contact Us</a>
+            <a href="https://wa.me/923145660928" target="_blank" rel="noreferrer" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">WhatsApp</a>
             <a href="#" className="text-neutral-500 dark:text-zinc-400 hover:text-primary dark:hover:text-blue-400 transition-colors text-body-md">Help Center</a>
           </div>
         </div>

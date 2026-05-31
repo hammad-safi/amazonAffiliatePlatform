@@ -162,6 +162,13 @@ export default function AdminOverviewDashboard() {
                   <td className="px-8 py-5 text-right">
                     <div className="flex items-center justify-end gap-3">
                       <Link
+                        href={`/admin/products/edit/${product.id}`}
+                        className="p-2 text-on-surface-variant hover:text-primary dark:text-zinc-400 dark:hover:text-primary-fixed-dim rounded-lg hover:bg-surface dark:bg-zinc-950-variant/30 dark:hover:dark:bg-zinc-950/5 transition-colors flex items-center justify-center"
+                        title="Edit Product"
+                      >
+                        <span className="material-symbols-outlined text-[20px]">edit</span>
+                      </Link>
+                      <Link
                         href={`/product/${product.id}`}
                         target="_blank"
                         className="p-2 text-on-surface-variant hover:text-primary dark:text-zinc-400 dark:hover:text-primary-fixed-dim rounded-lg hover:bg-surface dark:bg-zinc-950-variant/30 dark:hover:dark:bg-zinc-950/5 transition-colors flex items-center justify-center"

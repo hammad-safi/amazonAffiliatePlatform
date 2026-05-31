@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { invalidateProductsCache } from '@/lib/cache';
 
 export async function DELETE(
   request: Request,
@@ -12,9 +13,10 @@ export async function DELETE(
       return NextResponse.json({ error: 'Product ID parameter is required.' }, { status: 400 });
     }
 
-    const deleted = await prisma.product.delete({
-      where: { id }
-    });
+    const deleted = await prisma.product.delete({ where: { id } });
+
+    // Invalidate server cache so next GET returns up-to-date list
+    invalidateProductsCache();
 
     return NextResponse.json({ message: 'Product successfully deleted.', product: deleted });
   } catch (error: any) {
@@ -35,10 +37,10 @@ export async function PUT(
       return NextResponse.json({ error: 'Product ID parameter is required.' }, { status: 400 });
     }
 
-    const updated = await prisma.product.update({
-      where: { id },
-      data: body
-    });
+    const updated = await prisma.product.update({ where: { id }, data: body });
+
+    // Invalidate server cache so next GET returns up-to-date list
+    invalidateProductsCache();
 
     return NextResponse.json(updated);
   } catch (error: any) {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import RootProviders from '@/components/RootProviders';
+import TopNavBar from '@/components/TopNavBar';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -31,7 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-on-surface transition-colors duration-300">
-        <RootProviders>{children}</RootProviders>
+        <RootProviders>
+          <TopNavBar />
+          <main className="flex-1 pt-[72px]">
+            {children}
+          </main>
+        </RootProviders>
       </body>
     </html>
   );

@@ -12,6 +12,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const { products, loading } = useApp();
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
 
+  // Retrieve the product
+  const product = products.find(p => p.id === id);
+
+  // Find related products (same category, excluding current product)
+  const relatedProducts = useMemo(() => {
+    if (!product) return [];
+    return products
+      .filter(p => p.category === product.category && p.id !== product.id)
+      .slice(0, 4);
+  }, [products, product]);
+
   // Return skeleton while database hydrates
   if (loading) {
     return (
@@ -24,20 +35,10 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     );
   }
 
-  // Retrieve the product
-  const product = products.find(p => p.id === id);
-
   // Handle product not found
   if (!product) {
     notFound();
   }
-
-  // Find related products (same category, excluding current product)
-  const relatedProducts = useMemo(() => {
-    return products
-      .filter(p => p.category === product.category && p.id !== product.id)
-      .slice(0, 4);
-  }, [products, product]);
 
   return (
     <>

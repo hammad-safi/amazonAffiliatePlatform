@@ -1,56 +1,73 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { PRODUCTS, CATEGORIES } from '@/data/mockData';
+import {
+  getCachedProducts,
+  setCachedProducts,
+  invalidateProductsCache,
+  withDbTimeout,
+} from '@/lib/cache';
 
 export async function GET() {
+  // ── 1. Return from in-memory cache if available ──────────────────────────
+  const cached = getCachedProducts();
+  if (cached) {
+    return NextResponse.json(cached);
+  }
+
   try {
-    // Check if categories need seeding
-    const dbCategoriesCount = await prisma.category.count();
-    if (dbCategoriesCount === 0) {
+    // ── 2. Fetch products from DB (with a 2.5 s timeout) ─────────────────
+    const products = await withDbTimeout(
+      prisma.product.findMany({ orderBy: { createdAt: 'desc' } })
+    );
+
+    // ── 3. Seed if the DB is empty ────────────────────────────────────────
+    if (products.length === 0) {
+      // Ensure categories exist first (bulk insert, skip duplicates)
       await prisma.category.createMany({
-        data: CATEGORIES.filter(c => c.id !== 'all'),
-        skipDuplicates: true
+        data: CATEGORIES.filter((c) => c.id !== 'all'),
+        skipDuplicates: true,
       });
+
+      // Bulk-insert all products in a single query instead of a serial loop
+      await prisma.product.createMany({
+        data: PRODUCTS.map((prod) => ({
+          id: prod.id,
+          title: prod.title,
+          price: prod.price,
+          originalPrice: prod.originalPrice ?? prod.price + 100,
+          category: prod.category,
+          shortDescription: prod.shortDescription,
+          seoDescription: prod.seoDescription ?? prod.shortDescription,
+          tags: prod.tags,
+          advantages: prod.advantages ?? [],
+          considerations: prod.considerations ?? [],
+          specifications: prod.specifications as any,
+          amazonLink: prod.amazonLink,
+          images: prod.images ?? [],
+          featuredImageAlt: prod.featuredImageAlt,
+          inStock: prod.inStock ?? true,
+          rating: prod.rating ?? 4.8,
+          reviewsCount: prod.reviewsCount ?? 1,
+        })),
+        skipDuplicates: true,
+      });
+
+      // Re-fetch after seeding
+      const seeded = await prisma.product.findMany({ orderBy: { createdAt: 'desc' } });
+      setCachedProducts(seeded);
+      return NextResponse.json(seeded);
     }
 
-    // Check if products need seeding
-    const dbProductsCount = await prisma.product.count();
-    if (dbProductsCount === 0) {
-      // Seed PRODUCTS
-      for (const prod of PRODUCTS) {
-        // Map types correctly
-        await prisma.product.create({
-          data: {
-            id: prod.id,
-            title: prod.title,
-            price: prod.price,
-            originalPrice: prod.originalPrice || prod.price + 100,
-            category: prod.category,
-            shortDescription: prod.shortDescription,
-            seoDescription: prod.seoDescription || prod.shortDescription,
-            tags: prod.tags,
-            advantages: prod.advantages || [],
-            considerations: prod.considerations || [],
-            specifications: prod.specifications as any,
-            amazonLink: prod.amazonLink,
-            images: prod.images || [],
-            featuredImageAlt: prod.featuredImageAlt,
-            inStock: prod.inStock ?? true,
-            rating: prod.rating ?? 4.8,
-            reviewsCount: prod.reviewsCount ?? 1
-          }
-        });
-      }
-    }
-
-    const products = await prisma.product.findMany({
-      orderBy: { createdAt: 'desc' }
-    });
-
+    // ── 4. Populate cache and return ─────────────────────────────────────
+    setCachedProducts(products);
     return NextResponse.json(products);
   } catch (error: any) {
-    console.error('Fetch Products Database Error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to fetch products.' }, { status: 500 });
+    const isTimeout = error?.message?.startsWith('DB_TIMEOUT');
+    console.error(isTimeout ? 'Products DB timeout – serving mock data' : 'Products DB error:', error);
+
+    // ── 5. Graceful fallback: return static mock data ─────────────────────
+    return NextResponse.json(PRODUCTS);
   }
 }
 
@@ -70,7 +87,7 @@ export async function POST(request: Request) {
       specifications,
       amazonLink,
       images,
-      featuredImageAlt
+      featuredImageAlt,
     } = body;
 
     if (!title || !category || !price) {
@@ -78,22 +95,19 @@ export async function POST(request: Request) {
     }
 
     // Generate unique slug/id
-    const generatedId = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || Math.random().toString(36).substr(2, 9);
+    const generatedId =
+      title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') ||
+      Math.random().toString(36).substr(2, 9);
 
-    // Make sure category relation node exists
-    const categoryExists = await prisma.category.findUnique({
-      where: { id: category }
+    // Ensure parent category exists
+    await prisma.category.upsert({
+      where: { id: category },
+      update: {},
+      create: {
+        id: category,
+        name: category.charAt(0).toUpperCase() + category.slice(1),
+      },
     });
-
-    if (!categoryExists) {
-      // Create parent category entry on the fly
-      await prisma.category.create({
-        data: {
-          id: category,
-          name: category.charAt(0).toUpperCase() + category.slice(1)
-        }
-      });
-    }
 
     const newProduct = await prisma.product.create({
       data: {
@@ -113,9 +127,12 @@ export async function POST(request: Request) {
         featuredImageAlt: featuredImageAlt || `High quality shot of ${title}`,
         inStock: true,
         rating: 4.8,
-        reviewsCount: 1
-      }
+        reviewsCount: 1,
+      },
     });
+
+    // Invalidate cache so next GET fetches fresh data
+    invalidateProductsCache();
 
     return NextResponse.json(newProduct);
   } catch (error: any) {

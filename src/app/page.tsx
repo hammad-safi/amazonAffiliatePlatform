@@ -101,8 +101,8 @@ export default function StorefrontHome() {
                   whitespace-nowrap cursor-pointer
                   transition-all duration-200 active:scale-95
                   ${isActive
-                    ? 'bg-neutral-900 text-white dark:bg-zinc-950 dark:text-whiteshadow-sm'
-                    : 'bg-neutral-100 dark:bg-zinc-900dark:bg-zinc-950/[0.06] text-neutral-500 dark:text-zinc-400 hover:bg-neutral-200 dark:hover:bg-white dark:bg-zinc-950/[0.1]'
+                    ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm'
+                    : 'bg-neutral-100 dark:bg-white/[0.08] text-neutral-500 dark:text-zinc-400 hover:bg-neutral-200 dark:hover:bg-white/[0.14]'
                   }
                 `}
               >
@@ -115,7 +115,7 @@ export default function StorefrontHome() {
 
       {/* ── Sort + Results Count Bar ── */}
       <section className="
-        bg-white dark:bg-zinc-950dark:bg-neutral-950
+        bg-white dark:bg-neutral-950
         border-b border-black/[0.05] dark:border-white/[0.05]
       ">
         <div className="
@@ -142,7 +142,7 @@ export default function StorefrontHome() {
                   text-[11px] sm:text-xs font-semibold
                   transition-all duration-150 active:scale-95
                   ${sortBy === key
-                    ? 'bg-neutral-900 text-white dark:bg-zinc-950 dark:text-white'
+                    ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
                     : 'text-neutral-500 dark:text-zinc-400 hover:text-neutral-700 dark:hover:text-white/70'
                   }
                 `}
